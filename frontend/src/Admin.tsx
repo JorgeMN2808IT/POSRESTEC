@@ -277,7 +277,9 @@ export function Tables() {
             <p>
               {t.capacity} personas · {t.period}
             </p>
-            {free(data.orders, site.id, t.number) ? (
+            {t.reserved ? (
+              <small>Reservada</small>
+            ) : free(data.orders, site.id, t.number) ? (
               <div className="spread">
                 <button className="ghost" onClick={() => open(t)}>
                   Editar

@@ -27,9 +27,12 @@ import { Profile, Login } from "./Accounts";
 import { Tables, Sites, Employees } from "./Admin";
 import "./forms.css";
 import { Brand, Context, Dialog, useSession } from "./shared";
-import { Orders, Billing, Floor } from "./Orders";
+import { Orders, Billing } from "./Orders";
+import { Floor } from "./Floor";
 import "./styles.css";
 import "./mobile.css";
+import "./pos.css";
+import "./checkout.css";
 import { Kitchen, MyOrders } from "./Kitchen";
 import { Purchase, Restaurants } from "./Purchase";
 import { Catalog } from "./Catalog";
@@ -84,8 +87,12 @@ function Screen({ page }: { page: string }) {
     (!site || !user.sites.includes(site.id))
   )
     return <p>Solicita la asignación a un restaurante en Administración.</p>;
-  if (page.startsWith("Mesa "))
-    return <Purchase initial={Number(page.slice(5))} />;
+  if (page.startsWith("Mesa ")) {
+    const [, number, guests] = page.split(" ");
+    return (
+      <Purchase initial={Number(number)} initialGuests={Number(guests) || 1} />
+    );
+  }
   const View = views[page];
   return View ? <View /> : <h1>{page}</h1>;
 }
@@ -104,7 +111,9 @@ export function App() {
   const user = data.users.find(
     (u) => u.id === uid && (!mobile || u.role === "Cliente"),
   );
-  const [page, setPage] = useState(user ? first(user) : ""),
+  const [page, setPage] = useState(
+      user ? (user.role === "Gerencia" ? "Mesas" : first(user)) : "",
+    ),
     [siteId, choose] = useState(user?.sites[0] ?? 1);
   const site =
     data.sites.find((s) => s.id === siteId) ??
@@ -241,7 +250,7 @@ function Shell({
   }, []);
   const sites = data.sites.filter((s) => user.sites.includes(s.id));
   return (
-    <div className={client ? "client" : ""}>
+    <div className={client ? "client" : user.role === "Gerencia" ? "pos" : ""}>
       {open && (
         <button
           className="scrim"
@@ -267,6 +276,7 @@ function Shell({
               {k === 3 && <h3>Gestión</h3>}
               <button
                 className={page === name ? "current" : ""}
+                aria-current={page === name ? "page" : undefined}
                 onClick={() => {
                   go(name);
                   set(false);
@@ -282,6 +292,8 @@ function Shell({
         <div className="side-actions">
           {!mobile && (
             <button
+              aria-label="Cambiar perfil"
+              title="Cambiar perfil"
               onClick={() => {
                 set(false);
                 change();
@@ -291,7 +303,11 @@ function Shell({
               Cambiar perfil
             </button>
           )}
-          <button onClick={logout}>
+          <button
+            onClick={logout}
+            aria-label="Cerrar sesión"
+            title="Cerrar sesión"
+          >
             <LogOut size={18} />
             Cerrar sesión
           </button>
@@ -334,6 +350,15 @@ function Shell({
           <div className="date">
             <CalendarDays size={17} />
             {date}
+            {user.role === "Gerencia" && (
+              <b>
+                {new Date(now).toLocaleTimeString("es-CR", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  hour12: false,
+                })}
+              </b>
+            )}
           </div>
           <button
             className="profile"

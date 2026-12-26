@@ -25,7 +25,12 @@ export type Dish = {
   required: boolean;
 };
 export type Option = { dish: number; cost: number; price: number };
-export type Table = { number: number; capacity: number; period: string };
+export type Table = {
+  number: number;
+  capacity: number;
+  period: string;
+  reserved?: boolean;
+};
 export type Site = Address & {
   id: number;
   name: string;
@@ -59,7 +64,14 @@ export type Order = {
   delivered?: number;
   feedback?: { user: number; date: number; stars: number; comment: string };
 };
+export type Payment = {
+  method: "Efectivo" | "Tarjeta" | "SINPE";
+  received: number;
+  change: number;
+  reference?: string;
+};
 export type Invoice = {
+  payment?: Payment;
   number: number;
   site: number;
   order: number;
@@ -97,6 +109,8 @@ export const pad = (n: number) => String(n).padStart(2, "0");
 export const total = (items: Item[]) =>
   items.reduce((n, i) => n + i.price * i.qty, 0);
 export const paid = (o: Order) => o.items.every((i) => i.qty === i.billed);
+export const balance = (o: Order) =>
+  o.items.reduce((s, i) => s + (i.qty - i.billed) * i.price, 0);
 export const active = (o: Order) => !o.delivered || !paid(o);
 export const stateOf = (o: Order) =>
   o.delivered
@@ -128,6 +142,7 @@ export function createOrder(
   const seat = site.tables.find((t) => t.number === table);
   if (
     !seat ||
+    seat.reserved ||
     guests < 1 ||
     !Number.isInteger(guests) ||
     guests > seat.capacity ||
@@ -170,7 +185,7 @@ export function take(data: Data, id: number, chef: number) {
   order.chef = chef;
   for (const i of order.items) i.minutes += load * 2;
 }
-export function bill(data: Data, id: number, qty: number[]) {
+export function bill(data: Data, id: number, qty: number[], payment?: Payment) {
   const o = data.orders.find((o) => o.id === id)!;
   const site = data.sites.find((r) => r.id === o.site)!;
   const items = o.items.map((i, k) => ({ ...i, qty: qty[k] ?? 0 }));
@@ -184,9 +199,19 @@ export function bill(data: Data, id: number, qty: number[]) {
     )
   )
     throw Error("Revisa las cantidades por facturar.");
+  const due = total(items);
+  if (
+    payment &&
+    (!Number.isSafeInteger(payment.received) ||
+      payment.received < due ||
+      payment.received - due !== payment.change ||
+      (payment.method !== "Efectivo" && payment.change !== 0))
+  )
+    throw Error("El monto recibido no corresponde al cobro.");
   items.forEach((i, k) => (o.items[k].billed += i.qty));
   const invoice = {
     number: site.nextBill++,
+    payment,
     order: o.id,
     site: site.id,
     created: Date.now(),

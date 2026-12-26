@@ -1,0 +1,333 @@
+.pos dialog.checkout {
+  width: min(950px, 96vw);
+  max-height: 96dvh;
+  background: #13171b;
+  font-variant-numeric: tabular-nums;
+}
+.checkout h2 {
+  font-size: 25px;
+}
+.payment-sub {
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: -12px 0 19px;
+}
+.transfer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.cash-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+}
+.cash-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.4px;
+  margin: 0;
+}
+.cash-card em {
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+.cash-card > .spread > button {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
+}
+.cash-lines {
+  flex: auto;
+  overflow-y: auto;
+  min-height: 100px;
+  max-height: 40dvh;
+  scrollbar-width: thin;
+}
+.transfer:not(.pay-view) .cash-lines {
+  height: clamp(160px, 39dvh, 410px);
+}
+.transfer-line {
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  padding: 13px 3px;
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+}
+button.transfer-line:hover {
+  background: var(--raised);
+}
+.transfer-line > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.transfer-line svg {
+  width: 20px;
+  color: var(--green);
+}
+.cash-empty {
+  display: grid;
+  justify-items: center;
+  place-content: center;
+  gap: 10px;
+  height: 100%;
+  text-align: center;
+  color: var(--muted);
+}
+.cash-empty span {
+  max-width: 190px;
+}
+.cash-empty svg {
+  width: 38px;
+  height: 38px;
+}
+.cash-total {
+  font-weight: 600;
+  border-top: 1px dashed #454c53;
+  padding-top: 16px;
+}
+.cash-total b,
+.change b {
+  font-size: 23px;
+  letter-spacing: -0.8px;
+}
+.cash-card:nth-child(2) .cash-total b,
+.pay-view .cash-total b {
+  color: var(--green);
+}
+.payment-actions {
+  margin-top: 20px;
+  gap: 12px;
+  justify-content: space-between;
+}
+.payment-actions button {
+  min-height: 48px;
+  padding-inline: 22px;
+}
+.payment-actions svg {
+  width: 19px;
+}
+.cash-pad {
+  gap: 11px;
+}
+.methods,
+.quick,
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.quick {
+  grid-template-columns: repeat(4, 1fr);
+}
+.methods button,
+.quick button,
+.keypad button {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--raised);
+  font-weight: 650;
+}
+.methods button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  height: 44px;
+}
+.methods button[aria-pressed="true"],
+.quick button:hover,
+.keypad button:hover {
+  background: #1b392f;
+  color: var(--green);
+  border-color: #3e8368;
+}
+.cash-pad label {
+  color: var(--muted);
+  width: 100%;
+  font-size: 13px;
+  display: block;
+}
+.amount {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 6px 14px;
+  gap: 12px;
+  margin-top: 5px;
+  font-size: 21px;
+}
+.amount:focus-within {
+  border-color: var(--green);
+}
+.pos .amount input {
+  width: 100%;
+  text-align: right;
+  color: var(--ink);
+  background: none;
+  outline: none;
+  border: 0;
+  min-width: 0;
+  font-size: 25px;
+  font-weight: 700;
+}
+.amount button {
+  color: var(--muted);
+}
+.quick button {
+  height: 36px;
+  font-size: 12px;
+  color: var(--green);
+}
+.keypad button {
+  font-size: 19px;
+  height: clamp(39px, 5.7dvh, 57px);
+}
+.keypad button:active {
+  background: #346049;
+}
+.keypad button:nth-last-child(3) {
+  color: #ffb9ac;
+}
+.change {
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-weight: 650;
+  background: #19382c;
+  color: var(--green);
+}
+.change.missing {
+  color: #ffc378;
+  background: #382f24;
+}
+.pos dialog.checkout:has(.confirmation) {
+  width: min(440px, 96vw);
+}
+.confirmation {
+  text-align: center;
+}
+.payment-check {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--green);
+  margin: 24px auto 12px;
+}
+.confirmation strong {
+  display: block;
+  font-size: 36px;
+  letter-spacing: -1px;
+  margin: 3px auto 17px;
+}
+.confirmation .spread {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+.confirmation b {
+  color: var(--ink);
+  font-size: 17px;
+}
+.confirmation .payment-actions .primary {
+  flex: auto;
+}
+@media (max-width: 800px), (max-height: 740px) {
+  .pos dialog.checkout > .p-4 {
+    padding: 15px !important;
+  }
+  .cash-card {
+    padding: 13px;
+    gap: 9px;
+  }
+  .transfer-line {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .transfer-line .photo {
+    width: 36px;
+  }
+  .payment-actions {
+    margin-top: 12px;
+  }
+  .payment-sub {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .transfer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .transfer:not(.pay-view) .cash-lines {
+    height: auto;
+    min-height: 76px;
+    max-height: 21dvh;
+  }
+  .cash-empty span {
+    max-width: none;
+    font-size: 13px;
+  }
+  .cash-empty svg {
+    height: 25px;
+  }
+  .pay-view .cash-lines,
+  .pay-view .cash-card:first-child :is(h3, small) {
+    display: none;
+  }
+  .pay-view .cash-card:first-child {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+  }
+  .pay-view .cash-card:first-child .spread {
+    grid-column: 1;
+  }
+  .pay-view .cash-card:first-child button {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 12px;
+    padding: 7px;
+  }
+  .pay-view .cash-total {
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+  }
+  .cash-total {
+    padding-top: 0;
+    border: none;
+    font-size: 13px;
+  }
+  .cash-total b {
+    font-size: 19px;
+  }
+  .payment-actions button {
+    padding-inline: 11px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .payment-actions small {
+    font-size: 11px;
+  }
+  .payment-sub,
+  .methods button,
+  .quick button {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .methods svg {
+    width: 16px;
+  }
+}

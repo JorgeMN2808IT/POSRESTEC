@@ -168,6 +168,7 @@ export function seed(): Data {
     nextBill: 1,
     tables: Array.from({ length: 16 }, (_, i) => ({
       number: i + 1,
+      reserved: k === 0 && i === 10,
       capacity: [4, 4, 6, 4, 2, 6, 4, 4][i % 8],
       period: "07:00 – 22:00",
     })),

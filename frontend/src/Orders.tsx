@@ -1,3 +1,4 @@
+import { Checkout } from "./Checkout";
 import { useState } from "react";
 import {
   Clock3,
@@ -8,11 +9,9 @@ import {
   ReceiptText,
   CheckCheck,
   ChefHat,
-  Armchair,
 } from "lucide-react";
 import {
   active,
-  bill,
   clock,
   money,
   paid,
@@ -159,7 +158,7 @@ function Card({ o, open }: { o: Order; open: () => void }) {
     </article>
   );
 }
-function Detail({ o, close }: { o: Order; close: () => void }) {
+export function Detail({ o, close }: { o: Order; close: () => void }) {
   const { data, update, notify, now } = useSession();
   const [invoice, show] = useState(false);
   const chef = data.users.find((u) => u.id === o.chef);
@@ -226,51 +225,6 @@ function Detail({ o, close }: { o: Order; close: () => void }) {
     </Dialog>
   );
 }
-function Checkout({ o, close }: { o: Order; close: () => void }) {
-  const { update, notify } = useSession();
-  const [amounts, set] = useState(o.items.map((i) => i.qty - i.billed));
-  const sum = total(o.items.map((i, k) => ({ ...i, qty: amounts[k] })));
-  return (
-    <Dialog title={"Facturar · #" + o.id} close={close}>
-      <p>Elige las unidades que incluirá esta factura.</p>
-      {o.items.map(
-        (i, k) =>
-          i.qty > i.billed && (
-            <label className="spread py-2" key={k}>
-              <span>
-                {i.name}
-                <small>{money(i.price)} por unidad</small>
-              </span>
-              <select
-                aria-label={i.name}
-                value={amounts[k]}
-                onChange={(e) =>
-                  set(amounts.map((n, j) => (j === k ? +e.target.value : n)))
-                }
-              >
-                {Array.from({ length: i.qty - i.billed + 1 }, (_, n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-          ),
-      )}
-      <button
-        className="primary w-100 mt-4"
-        disabled={!sum}
-        onClick={() => {
-          update((d) => {
-            bill(d, o.id, amounts);
-          });
-          close();
-          notify("Factura guardada en Facturación");
-        }}
-      >
-        Generar factura · {money(sum)}
-      </button>
-    </Dialog>
-  );
-}
 export function Billing() {
   const { site, data } = useSession();
   const [selectedId, set] = useState<number>(),
@@ -332,41 +286,25 @@ export function Billing() {
             </p>
           ))}
           <h2 className="ruled">Total {money(total(receipt.items))}</h2>
+          {receipt.payment && (
+            <>
+              <p className="spread">
+                Método <b>{receipt.payment.method}</b>
+              </p>
+              {receipt.payment.reference && (
+                <p>Referencia · {receipt.payment.reference}</p>
+              )}
+              <p className="spread">
+                Recibido <b>{money(receipt.payment.received)}</b>
+              </p>
+              <p className="spread">
+                Cambio <b>{money(receipt.payment.change)}</b>
+              </p>
+            </>
+          )}
           <small>Simulación académica sin validez fiscal</small>
         </Dialog>
       )}
-    </>
-  );
-}
-export function Floor() {
-  const { site, data, go } = useSession();
-  const [order, set] = useState(0);
-  const current = data.orders.find((o) => o.id === order && active(o));
-  return (
-    <>
-      <Heading title="Mesas" />
-      <div className="tiles">
-        {site.tables.map((t) => {
-          const o = data.orders.find(
-            (o) => o.site === site.id && o.table === t.number && active(o),
-          );
-          return (
-            <button
-              className="panel spread"
-              key={t.number}
-              onClick={() => (o ? set(o.id) : go("Mesa " + t.number))}
-            >
-              <Armchair />
-              <div>
-                {tableName(t.number)}
-                <small>{t.capacity} personas</small>
-              </div>
-              {o ? <Status o={o} /> : <b>Disponible</b>}
-            </button>
-          );
-        })}
-      </div>
-      {current && <Detail o={current} close={() => set(0)} />}
     </>
   );
 }

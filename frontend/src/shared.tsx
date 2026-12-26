@@ -56,6 +56,7 @@ export function Photo({ photo }: { photo?: number }) {
   );
 }
 export function Dialog({
+  variant = "",
   title,
   children,
   close,
@@ -65,6 +66,7 @@ export function Dialog({
   children: ReactNode;
   close: () => void;
   wide?: boolean;
+  variant?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -76,7 +78,7 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-label={title}
-      className={wide ? "wide" : ""}
+      className={variant || (wide ? "wide" : "")}
       onCancel={close}
       onClick={(e) => {
         if (e.target === ref.current) close();

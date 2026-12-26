@@ -39,8 +39,8 @@ export function Restaurants() {
       <Heading title="Elige un restaurante" />
       <div className="tiles">
         {data.sites.map((s) => {
-          const count = s.tables.filter((t) =>
-            free(data.orders, s.id, t.number),
+          const count = s.tables.filter(
+            (t) => !t.reserved && free(data.orders, s.id, t.number),
           ).length;
           return (
             <button
@@ -99,9 +99,15 @@ function Counter({
     </div>
   );
 }
-export function Purchase({ initial = 0 }: { initial?: number }) {
+export function Purchase({
+  initial = 0,
+  initialGuests = 1,
+}: {
+  initial?: number;
+  initialGuests?: number;
+}) {
   const { data, site, user, go, update, notify } = useSession();
-  const [guests, party] = useState(1),
+  const [guests, party] = useState(initialGuests),
     [table, seat] = useState(initial),
     [cart, set] = useState<Record<number, number>>({}),
     [checkout, review] = useState(false),
@@ -109,7 +115,10 @@ export function Purchase({ initial = 0 }: { initial?: number }) {
     [query, search] = useState("");
   const client = user.role === "Cliente";
   const tables = site.tables.filter(
-    (t) => t.capacity >= guests && free(data.orders, site.id, t.number),
+    (t) =>
+      !t.reserved &&
+      t.capacity >= guests &&
+      free(data.orders, site.id, t.number),
   );
   const options = site.menu.map((m) => ({
     ...m,
