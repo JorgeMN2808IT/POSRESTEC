@@ -33,6 +33,7 @@ import "./mobile.css";
 import { Kitchen, MyOrders } from "./Kitchen";
 import { Purchase, Restaurants } from "./Purchase";
 import { Catalog } from "./Catalog";
+import { Reports } from "./Rankings";
 
 const manager = {
   Pedidos: ClipboardList,
@@ -66,6 +67,7 @@ const views: Record<string, ComponentType> = {
   Perfil: Profile,
   Empleados: Employees,
   Platos: Catalog,
+  Reportes: Reports,
   Menú: () => <Catalog menu />,
 };
 function Screen({ page }: { page: string }) {
@@ -355,3 +357,4 @@ function Shell({
     </div>
   );
 }
+
