@@ -13,10 +13,13 @@ import {
 import {
   active,
   clock,
+  clockSeconds,
+  formatTimer,
   money,
   paid,
   pad,
   remaining,
+  sinceLabel,
   stateOf,
   total,
   type Order,
@@ -27,6 +30,7 @@ import {
   Dialog,
   Empty,
   Heading,
+  OrderTimer,
   Photo,
   SearchBox,
   Status,
@@ -134,6 +138,9 @@ function Card({ o, open }: { o: Order; open: () => void }) {
           {Math.max(0, Math.floor((now - o.created) / 60000))} min
         </span>
       </div>
+      <div className="card-timer">
+        <OrderTimer o={o} />
+      </div>
       <div className="products">
         {o.items.slice(0, 3).map((i) => (
           <div className="product" key={i.dish}>
@@ -166,11 +173,14 @@ export function Detail({ o, close }: { o: Order; close: () => void }) {
     <Checkout key={o.items.map((i) => i.billed).join()} o={o} close={close} />
   ) : (
     <Dialog title={tableName(o.table) + " · #" + o.id} close={close}>
-      <div className="spread mb-3">
+      <div className="spread mb-2">
         <Status o={o} />
         <small>
           {clock(o.created)} · {o.guests} comensales
         </small>
+      </div>
+      <div className="mb-3">
+        <OrderTimer o={o} />
       </div>
       <p className="line">
         <ChefHat size={18} />
@@ -183,9 +193,12 @@ export function Detail({ o, close }: { o: Order; close: () => void }) {
             {i.qty} × {i.name}
             <small>
               {i.done
-                ? "Listo"
+                ? "Completado"
                 : remaining(o, i, now)
-                  ? "Estimado para las " + clock(o.created + i.minutes * 60000)
+                  ? "Sale en " +
+                    formatTimer(remaining(o, i, now)) +
+                    " · Est. " +
+                    clock(o.created + i.minutes * 60000)
                   : "Falta confirmación del chef"}{" "}
               · {i.billed} facturados
             </small>
@@ -226,7 +239,7 @@ export function Detail({ o, close }: { o: Order; close: () => void }) {
   );
 }
 export function Billing() {
-  const { site, data } = useSession();
+  const { site, data, now } = useSession();
   const [selectedId, set] = useState<number>(),
     [receipt, show] = useState<Invoice>();
   const due = data.orders.filter((o) => o.site === site.id && !paid(o)),
@@ -234,18 +247,42 @@ export function Billing() {
   const selected = due.find((o) => o.id === selectedId);
   return (
     <>
-      <Heading title="Facturación" />
+      <Heading title="Facturación">
+        <span className="billing-live-chip">
+          <i className="live-dot" aria-hidden="true" />
+          {clockSeconds(now)}
+        </span>
+      </Heading>
       <h2>Por cobrar</h2>
       <div className="tiles my-3">
         {due.map((o) => (
-          <button className="panel spread" key={o.id} onClick={() => set(o.id)}>
-            <b>
-              {tableName(o.table)} · #{o.id}
-            </b>
-            {money(
-              o.items.reduce((s, i) => s + i.price * (i.qty - i.billed), 0),
-            )}
-            <Arrow />
+          <button
+            className="panel billing-card"
+            key={o.id}
+            onClick={() => set(o.id)}
+          >
+            <div className="spread w-100">
+              <b>
+                {tableName(o.table)} · #{o.id}
+              </b>
+              <OrderTimer o={o} compact />
+            </div>
+            <div className="spread w-100 mt-2">
+              <small className="billing-wait">
+                En caja: {formatTimer(Math.max(0, now - (o.delivered ?? o.created)))}
+              </small>
+              <span className="line">
+                <strong>
+                  {money(
+                    o.items.reduce(
+                      (s, i) => s + i.price * (i.qty - i.billed),
+                      0,
+                    ),
+                  )}
+                </strong>
+                <Arrow />
+              </span>
+            </div>
           </button>
         ))}
       </div>
@@ -253,13 +290,27 @@ export function Billing() {
       <h2 className="my-3">Facturas emitidas</h2>
       {history.map((i) => (
         <button
-          className="panel spread w-100 mb-2"
+          className="panel billing-history-row w-100 mb-2"
           key={i.number}
           onClick={() => show(i)}
         >
-          N.º {pad(i.number)} · Pedido #{i.order}
-          <b>{money(total(i.items))}</b>
-          <Arrow />
+          <div className="billing-history-main">
+            <b>
+              N.º {pad(i.number)} · Pedido #{i.order}
+            </b>
+            <small>
+              Emitida {clockSeconds(i.created)} · {sinceLabel(i.created, now)}
+              {i.durationMs !== undefined && (
+                <em className="duration-chip">
+                  Cobro {formatTimer(i.durationMs)}
+                </em>
+              )}
+            </small>
+          </div>
+          <span className="line">
+            <b>{money(total(i.items))}</b>
+            <Arrow />
+          </span>
         </button>
       ))}
       {!history.length && <Empty>Aún no hay facturas.</Empty>}
@@ -278,7 +329,15 @@ export function Billing() {
           <p>
             {site.name} · Pedido #{receipt.order}
           </p>
-          <p>{new Date(receipt.created).toLocaleString("es-CR")}</p>
+          <p>
+            Emitida: {new Date(receipt.created).toLocaleDateString("es-CR")} ·{" "}
+            {clockSeconds(receipt.created)}
+          </p>
+          {receipt.durationMs !== undefined && (
+            <p className="spread">
+              Tiempo de facturación <b>{formatTimer(receipt.durationMs)}</b>
+            </p>
+          )}
           {receipt.items.map((i) => (
             <p className="spread" key={i.dish}>
               {i.qty} × {i.name}

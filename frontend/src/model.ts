@@ -76,6 +76,7 @@ export type Invoice = {
   site: number;
   order: number;
   created: number;
+  durationMs?: number;
   items: Item[];
 };
 export type Data = {
@@ -105,7 +106,70 @@ export const clock = (time: number) =>
     minute: "2-digit",
     hour12: false,
   });
+export const clockSeconds = (time: number) =>
+  new Date(time).toLocaleTimeString("es-CR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
 export const pad = (n: number) => String(n).padStart(2, "0");
+export const formatTimer = (ms: number) => {
+  const secs = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(secs / 3600);
+  const m = Math.floor((secs % 3600) / 60);
+  const s = secs % 60;
+  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+};
+export const dueAt = (o: Order) => {
+  const pending = o.items.filter((i) => !i.done);
+  const list = pending.length ? pending : o.items;
+  const maxMinutes = Math.max(0, ...list.map((i) => i.minutes));
+  return o.created + maxMinutes * 60000;
+};
+export const orderCountdown = (o: Order, now: number) => {
+  const target = dueAt(o);
+  if (o.delivered)
+    return {
+      state: "delivered" as const,
+      remainingMs: 0,
+      overdueMs: 0,
+      target,
+      progress: 100,
+    };
+  if (o.items.every((i) => i.done))
+    return {
+      state: "ready" as const,
+      remainingMs: 0,
+      overdueMs: 0,
+      target,
+      progress: 100,
+    };
+  const totalMs = Math.max(60000, target - o.created);
+  const diff = target - now;
+  if (diff <= 0)
+    return {
+      state: "overdue" as const,
+      remainingMs: 0,
+      overdueMs: -diff,
+      target,
+      progress: 100,
+    };
+  const progress = Math.min(
+    99,
+    Math.max(0, Math.round(((totalMs - diff) / totalMs) * 100)),
+  );
+  const state = diff <= 300000 ? ("soon" as const) : ("active" as const);
+  return { state, remainingMs: diff, overdueMs: 0, target, progress };
+};
+export const sinceLabel = (from: number, now: number) => {
+  const secs = Math.max(0, Math.floor((now - from) / 1000));
+  if (secs < 60) return `hace ${secs} s`;
+  const mins = Math.floor(secs / 60);
+  if (mins < 60) return `hace ${mins} min`;
+  const h = Math.floor(mins / 60);
+  return `hace ${h} h ${mins % 60} min`;
+};
 export const total = (items: Item[]) =>
   items.reduce((n, i) => n + i.price * i.qty, 0);
 export const paid = (o: Order) => o.items.every((i) => i.qty === i.billed);
@@ -185,7 +249,13 @@ export function take(data: Data, id: number, chef: number) {
   order.chef = chef;
   for (const i of order.items) i.minutes += load * 2;
 }
-export function bill(data: Data, id: number, qty: number[], payment?: Payment) {
+export function bill(
+  data: Data,
+  id: number,
+  qty: number[],
+  payment?: Payment,
+  durationMs?: number,
+) {
   const o = data.orders.find((o) => o.id === id)!;
   const site = data.sites.find((r) => r.id === o.site)!;
   const items = o.items.map((i, k) => ({ ...i, qty: qty[k] ?? 0 }));
@@ -209,12 +279,13 @@ export function bill(data: Data, id: number, qty: number[], payment?: Payment) {
   )
     throw Error("El monto recibido no corresponde al cobro.");
   items.forEach((i, k) => (o.items[k].billed += i.qty));
-  const invoice = {
+  const invoice: Invoice = {
     number: site.nextBill++,
     payment,
     order: o.id,
     site: site.id,
     created: Date.now(),
+    ...(durationMs !== undefined ? { durationMs } : {}),
     items: items.filter((i) => i.qty),
   };
   data.bills.unshift(invoice);

@@ -21,7 +21,7 @@ import {
   UserRound,
   Check,
 } from "lucide-react";
-import { active, type Data, type User } from "./model";
+import { active, clockSeconds, type Data, type User } from "./model";
 import { seed } from "./fixtures";
 import { Profile, Login } from "./Accounts";
 import { Tables, Sites, Employees } from "./Admin";
@@ -33,6 +33,7 @@ import "./styles.css";
 import "./mobile.css";
 import "./pos.css";
 import "./checkout.css";
+import "./motion.css";
 import { Kitchen, MyOrders } from "./Kitchen";
 import { Purchase, Restaurants } from "./Purchase";
 import { Catalog } from "./Catalog";
@@ -351,12 +352,9 @@ function Shell({
             <CalendarDays size={17} />
             {date}
             {user.role === "Gerencia" && (
-              <b>
-                {new Date(now).toLocaleTimeString("es-CR", {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                  hour12: false,
-                })}
+              <b className="header-clock">
+                <i className="live-dot" aria-hidden="true" />
+                {clockSeconds(now)}
               </b>
             )}
           </div>

@@ -6,8 +6,20 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ChefHat, Search, Utensils, X, ChevronRight } from "lucide-react";
 import {
+  ChefHat,
+  Search,
+  Utensils,
+  X,
+  ChevronRight,
+  Timer,
+  AlertTriangle,
+  CheckCircle2,
+} from "lucide-react";
+import {
+  clock,
+  formatTimer,
+  orderCountdown,
   pad,
   stateOf,
   type Data,
@@ -140,6 +152,74 @@ export function Status({ o }: { o: Order }) {
     <span className="status" data-status={stateOf(o)}>
       {stateOf(o)}
     </span>
+  );
+}
+export function OrderTimer({
+  o,
+  compact = false,
+}: {
+  o: Order;
+  compact?: boolean;
+}) {
+  const { now } = useSession();
+  const c = orderCountdown(o, now);
+  const Icon =
+    c.state === "overdue"
+      ? AlertTriangle
+      : c.state === "ready" || c.state === "delivered"
+        ? CheckCircle2
+        : Timer;
+  if (compact) {
+    const label =
+      c.state === "delivered"
+        ? "Entregada"
+        : c.state === "ready"
+          ? "Lista"
+          : c.state === "overdue"
+            ? "+" + formatTimer(c.overdueMs)
+            : formatTimer(c.remainingMs);
+    return (
+      <span className="timer-pill" data-timer={c.state} aria-label="Tiempo estimado de salida">
+        <Icon size={12} />
+        {label}
+      </span>
+    );
+  }
+  return (
+    <div className="order-timer" data-timer={c.state} aria-live="off">
+      <div className="timer-row">
+        <span className="timer-main">
+          <Icon size={14} />
+          {c.state === "delivered" ? (
+            <span>Orden entregada</span>
+          ) : c.state === "ready" ? (
+            <span>Orden lista para entregar</span>
+          ) : c.state === "overdue" ? (
+            <>
+              <span>Retraso</span>
+              <b>+{formatTimer(c.overdueMs)}</b>
+            </>
+          ) : (
+            <>
+              <span>Sale en</span>
+              <b>{formatTimer(c.remainingMs)}</b>
+            </>
+          )}
+        </span>
+        <span className="timer-target">
+          {c.state === "delivered"
+            ? clock(o.delivered!)
+            : c.state === "overdue"
+              ? "Esperando chef"
+              : c.state === "ready"
+                ? clock(c.target)
+                : "Est. " + clock(c.target)}
+        </span>
+      </div>
+      <div className="timer-track" aria-hidden="true">
+        <i style={{ width: c.progress + "%" }} />
+      </div>
+    </div>
   );
 }
 export const tableName = (n: number) => "Mesa " + pad(n);

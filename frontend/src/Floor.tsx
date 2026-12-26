@@ -16,12 +16,15 @@ import {
   ChefHat,
   ArrowUpRight,
   UserRound,
+  ShoppingBag,
 } from "lucide-react";
 import {
   active,
   balance,
   clock,
+  formatTimer,
   money,
+  orderCountdown,
   paid,
   stateOf,
   total,
@@ -31,6 +34,7 @@ import {
 import {
   Dialog,
   Empty,
+  OrderTimer,
   Photo,
   SearchBox,
   Status,
@@ -46,7 +50,7 @@ function seatStatus(t: Table, o?: Order) {
   return o ? 2 : t.reserved ? 3 : 1;
 }
 export function Floor() {
-  const { site, data } = useSession();
+  const { site, data, now } = useSession();
   const [zone, changeZone] = useState(0),
     [filter, setFilter] = useState(0),
     [query, search] = useState("");
@@ -59,9 +63,11 @@ export function Floor() {
       .filter((o) => o.site === site.id && active(o))
       .map((o) => [o.table, o]),
   );
-  const tables = site.tables
-    .filter((t) => Number(t.number > 12) === zone)
-    .sort((a, b) => a.number - b.number);
+  const zoneTables = (z: number) =>
+    site.tables
+      .filter((t) => Number(t.number > 12) === z)
+      .sort((a, b) => a.number - b.number);
+  const tables = zoneTables(zone);
   const matches = (t: Table) => {
     const o = orders.get(t.number);
     return (
@@ -89,30 +95,55 @@ export function Floor() {
     scale(1);
     map.current?.scrollTo(0, 0);
   }
+  const counts = [
+    tables.length,
+    ...labels
+      .slice(1)
+      .map(
+        (_, k) =>
+          tables.filter((t) => seatStatus(t, orders.get(t.number)) === k + 1)
+            .length,
+      ),
+  ];
   return (
     <div className={"floor" + (focus ? " focus-map" : "")}>
       <section className="room">
         <div className="room-heading">
-          <h1>Plano de mesas</h1>
+          <div>
+            <h1>Plano de mesas</h1>
+            <small className="room-sub">
+              {site.name} · Control de salón y comandas en vivo
+            </small>
+          </div>
           <SearchBox value={query} onChange={search} />
         </div>
         <div className="room-tools">
           <div className="zones">
-            {["Salón principal", "Terraza"].map((s, i) => (
-              <button
-                key={s}
-                aria-pressed={zone === i}
-                onClick={() => {
-                  changeZone(i);
-                  setFilter(0);
-                  search("");
-                  reset();
-                }}
-              >
-                {i ? <Trees /> : <LayoutGrid />}
-                {s}
-              </button>
-            ))}
+            {["Salón principal", "Terraza"].map((s, i) => {
+              const occupied = zoneTables(i).filter((t) =>
+                orders.has(t.number),
+              ).length;
+              return (
+                <button
+                  key={s}
+                  aria-pressed={zone === i}
+                  onClick={() => {
+                    changeZone(i);
+                    setFilter(0);
+                    search("");
+                    reset();
+                  }}
+                >
+                  {i ? <Trees /> : <LayoutGrid />}
+                  {s}
+                  {occupied > 0 && (
+                    <span className="zone-badge" aria-hidden="true">
+                      {occupied}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
           <div className="room-filters">
             {labels.map((s, i) => (
@@ -124,7 +155,16 @@ export function Floor() {
                   reset();
                 }}
               >
+                {i > 0 && (
+                  <i
+                    className={"filter-dot state-" + i}
+                    aria-hidden="true"
+                  />
+                )}
                 {s}
+                <span className="filter-count" aria-hidden="true">
+                  {counts[i]}
+                </span>
               </button>
             ))}
           </div>
@@ -148,7 +188,10 @@ export function Floor() {
               {results.map((t) => {
                 const o = orders.get(t.number),
                   state = seatStatus(t, o);
-                const selected = t.number === table?.number;
+                const isSelected = t.number === table?.number;
+                const itemCount =
+                  o?.items.reduce((sum, i) => sum + i.qty, 0) ?? 0;
+                const cd = o && orderCountdown(o, now);
                 return (
                   <div key={t.number} className="position">
                     <button
@@ -157,7 +200,7 @@ export function Floor() {
                         state +
                         (t.capacity <= 2 ? " round-table" : "")
                       }
-                      aria-pressed={selected}
+                      aria-pressed={isSelected}
                       aria-label={tableName(t.number) + " · " + states[state]}
                       onClick={() => {
                         select(t.number);
@@ -173,15 +216,56 @@ export function Floor() {
                           ),
                         )}
                       </span>
+                      <span className="desk-top">
+                        <span className="desk-chip">
+                          {o ? "#" + o.id : "Cap. " + t.capacity}
+                        </span>
+                        {cd ? (
+                          <span
+                            className="desk-timer"
+                            data-timer={cd.state}
+                            aria-hidden="true"
+                          >
+                            {cd.state === "delivered"
+                              ? "List."
+                              : cd.state === "ready"
+                                ? "Lista"
+                                : cd.state === "overdue"
+                                  ? "+" + formatTimer(cd.overdueMs)
+                                  : formatTimer(cd.remainingMs)}
+                          </span>
+                        ) : (
+                          <i className="desk-dot" aria-hidden />
+                        )}
+                      </span>
                       <span className="desk-title">{tableName(t.number)}</span>
-                      <span className="desk-guests">
-                        <Users />
-                        {o?.guests ?? t.capacity} <span>·</span>{" "}
-                        {o
-                          ? paid(o)
-                            ? "Pagada"
-                            : money(balance(o))
-                          : states[state]}
+                      <span className="desk-pills">
+                        <span className="desk-pill">
+                          <Users />
+                          {o?.guests ?? t.capacity}
+                        </span>
+                        {o && (
+                          <span className="desk-pill">
+                            <ShoppingBag />
+                            {itemCount}
+                          </span>
+                        )}
+                        <span
+                          className={
+                            "desk-pill " +
+                            (o
+                              ? paid(o)
+                                ? "pill-paid"
+                                : "pill-amount"
+                              : "pill-state")
+                          }
+                        >
+                          {o
+                            ? paid(o)
+                              ? "Pagada"
+                              : money(balance(o))
+                            : states[state]}
+                        </span>
                       </span>
                     </button>
                   </div>
@@ -193,9 +277,7 @@ export function Floor() {
         <div className="map-footer">
           <div className="map-key">
             {labels.slice(1).map((name, k) => {
-              const count = tables.filter(
-                (t) => seatStatus(t, orders.get(t.number)) === k + 1,
-              ).length;
+              const count = counts[k + 1];
               return (
                 <span className={"state-" + (k + 1)} key={name}>
                   <i />
@@ -263,6 +345,7 @@ function Ticket({ table, order: o }: { table: Table; order?: Order }) {
   const chef = data.users.find((u) => u.id === o?.chef);
   const close = () => set("");
   const status = o && stateOf(o);
+  const totalQty = o ? o.items.reduce((s, i) => s + i.qty, 0) : 0;
   function reserve() {
     update((d) => {
       const t = d.sites
@@ -280,7 +363,13 @@ function Ticket({ table, order: o }: { table: Table; order?: Order }) {
           {o ? (
             <Status o={o} />
           ) : (
-            <b>{table.reserved ? "Reservada" : "Libre"}</b>
+            <span
+              className={
+                "status " + (table.reserved ? "badge-reserved" : "badge-free")
+              }
+            >
+              {table.reserved ? "Reservada" : "Libre"}
+            </span>
           )}
         </div>
         <div className="line">
@@ -303,12 +392,19 @@ function Ticket({ table, order: o }: { table: Table; order?: Order }) {
       </div>
       {!o ? (
         <div className="vacant">
-          <Armchair size={44} />
+          <div className="vacant-icon">
+            <Armchair size={38} />
+          </div>
           <h2>{table.reserved ? "Mesa reservada" : "Mesa disponible"}</h2>
+          <small>
+            {table.reserved
+              ? "Libera la reserva cuando el grupo se retire o cancele."
+              : "Selecciona la cantidad de comensales para abrir comanda."}
+          </small>
           {!table.reserved && (
             <>
-              <span>Comensales</span>
-              <div className="line">
+              <span className="vacant-label">Comensales</span>
+              <div className="line guest-stepper">
                 <button
                   className="ghost"
                   aria-label="Menos personas"
@@ -343,45 +439,60 @@ function Ticket({ table, order: o }: { table: Table; order?: Order }) {
         </div>
       ) : (
         <>
+          <OrderTimer o={o} />
           <div className="account-owner">
-            <UserRound />
-            <span>
-              {customer
-                ? customer.name + " " + customer.last
-                : "Consumidor final"}
-            </span>
-            <span>{clock(o.created)}</span>
+            <div className="owner-avatar">
+              <UserRound size={17} />
+            </div>
+            <div className="owner-meta">
+              <strong>
+                {customer
+                  ? customer.name + " " + customer.last
+                  : "Consumidor final"}
+              </strong>
+              <small>{customer ? customer.phone : "Cliente de salón"}</small>
+            </div>
+            <span className="owner-time">{clock(o.created)}</span>
           </div>
-          <div className="line-label">
-            Comanda <b>{o.items.reduce((s, i) => s + i.qty, 0)}</b>
+          <div className="comanda-head">
+            <span>Cant.</span>
+            <span>
+              Producto <b>{totalQty}</b>
+            </span>
+            <span className="text-end">Total</span>
           </div>
           <div className="account-lines">
             {o.items.map((item) => (
               <div className="account-line" key={item.dish}>
+                <span className="line-qty">{item.qty}</span>
                 <Photo photo={item.photo} />
-                <div>
+                <div className="line-body">
                   <b>{item.name}</b>
                   <small>
-                    {item.qty} × {money(item.price)}
-                    {item.billed > 0 ? " · " + item.billed + " pag." : ""}
+                    {money(item.price)} c/u
+                    {item.billed > 0 && (
+                      <em className="billed-chip">{item.billed} pag.</em>
+                    )}
                   </small>
                 </div>
-                <b>{money(item.qty * item.price)}</b>
+                <b className="line-sum">{money(item.qty * item.price)}</b>
               </div>
             ))}
           </div>
           <div className="server-info">
-            <ChefHat size={18} />
-            {chef ? chef.name + " " + chef.last : "Sin asignar"}
+            <ChefHat size={16} />
+            <span>
+              {chef ? chef.name + " " + chef.last : "Sin asignar"}
+            </span>
             <button onClick={() => set("detail")}>
-              Ver pedido <ArrowUpRight size={15} />
+              Ver pedido <ArrowUpRight size={14} />
             </button>
           </div>
           <div className="order-bottom">
             {balance(o) !== total(o.items) && (
-              <div className="spread">
+              <div className="spread paid-bar">
                 <small>Pagado de {money(total(o.items))}</small>
-                {money(total(o.items) - balance(o))}
+                <span>{money(total(o.items) - balance(o))}</span>
               </div>
             )}
             <div className="spread grand">
@@ -390,7 +501,7 @@ function Ticket({ table, order: o }: { table: Table; order?: Order }) {
             </div>
             {status === "Listo" && (
               <button
-                className="ghost w-100"
+                className="ghost deliver-btn w-100"
                 onClick={() => {
                   update((d) => {
                     d.orders.find((v) => v.id === o.id)!.delivered = Date.now();
@@ -398,20 +509,22 @@ function Ticket({ table, order: o }: { table: Table; order?: Order }) {
                   notify("Pedido entregado");
                 }}
               >
-                <CheckCheck size={18} />
+                <CheckCheck size={17} />
                 Marcar entregado
               </button>
             )}
             {paid(o) ? (
-              <small>Cuenta pagada. Falta entregar el pedido.</small>
+              <small className="paid-note">
+                Cuenta pagada. Falta entregar el pedido.
+              </small>
             ) : (
               <div className="cash-actions">
                 <button className="ghost" onClick={() => set("split")}>
-                  <Split size={18} />
+                  <Split size={17} />
                   Dividir
                 </button>
                 <button className="primary" onClick={() => set("pay")}>
-                  <ReceiptText size={19} />
+                  <ReceiptText size={18} />
                   Cobrar
                 </button>
               </div>

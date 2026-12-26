@@ -15,6 +15,7 @@ import {
   Dialog,
   Empty,
   Heading,
+  OrderTimer,
   Photo,
   Status,
   tableName,
@@ -104,12 +105,13 @@ export function Kitchen() {
             <div className="tiles">
               {list.map((o) => (
                 <article className="panel" key={o.id}>
-                  <div className="spread">
+                  <div className="spread mb-2">
                     <b>
                       {tableName(o.table)} · #{o.id}
                     </b>
                     <Status o={o} />
                   </div>
+                  <OrderTimer o={o} />
                   <Progress order={o} />
                   {!id && (
                     <button
@@ -150,10 +152,11 @@ export function MyOrders() {
               <h2>Pedido #{o.id}</h2>
               <Status o={o} />
             </div>
-            <small>
+            <small className="mb-2">
               {data.sites.find((s) => s.id === o.site)?.name} ·{" "}
               {tableName(o.table)} · {clock(o.created)}
             </small>
+            <OrderTimer o={o} />
             <Progress order={o} />
             <div className="spread">
               <b>Total</b>

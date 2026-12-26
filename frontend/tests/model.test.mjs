@@ -6,7 +6,10 @@ import {
   balance,
   bill,
   createOrder,
+  dueAt,
+  formatTimer,
   free,
+  orderCountdown,
   paid,
   percent,
   stateOf,
@@ -93,4 +96,30 @@ test("los cuatro informes de prueba están ordenados y limitados a diez filas", 
     assert.equal(rows.length, 10);
     assert(rows.every((r, i) => !i || rows[i - 1].value >= r.value));
   }
+});
+test("calcula el cronómetro de salida y registra la duración de facturación", () => {
+  const d = seed(),
+    o = createOrder(d, d.sites[0], 3, 2, 4, { 1: 1 }, 1000000);
+  d.orders.push(o);
+  const target = dueAt(o);
+  assert.equal(target, o.created + o.items[0].minutes * 60000);
+  assert.equal(formatTimer(0), "00:00");
+  assert.equal(formatTimer(125000), "02:05");
+  assert.equal(formatTimer(3723000), "1:02:03");
+  assert.equal(orderCountdown(o, target - 600000).state, "active");
+  assert.equal(orderCountdown(o, target - 120000).state, "soon");
+  assert.equal(orderCountdown(o, target + 90000).state, "overdue");
+  assert.equal(orderCountdown(o, target + 90000).overdueMs, 90000);
+  o.items[0].done = true;
+  assert.equal(orderCountdown(o, target + 90000).state, "ready");
+  o.delivered = target + 120000;
+  assert.equal(orderCountdown(o, target + 180000).state, "delivered");
+  const inv = bill(
+    d,
+    o.id,
+    [1],
+    { method: "Tarjeta", received: o.items[0].price, change: 0 },
+    42000,
+  );
+  assert.equal(inv.durationMs, 42000);
 });
