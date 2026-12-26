@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { seed } from "../src/fixtures.ts";
 import {
   active,
+  balance,
   bill,
   createOrder,
   free,
@@ -13,6 +14,28 @@ import {
   total,
 } from "../src/model.ts";
 import { ranking } from "../src/reports.ts";
+
+test("un cobro inconsistente no modifica el saldo ni consume un consecutivo", () => {
+  const d = seed(),
+    o = d.orders[0];
+  for (const payment of [
+    { method: "Efectivo", received: 5000, change: -200 },
+    { method: "Efectivo", received: 6000, change: 0 },
+    { method: "Tarjeta", received: 6000, change: 800 },
+  ])
+    assert.throws(() => bill(d, o.id, [1, 0, 0], payment), /monto recibido/);
+  assert.equal(balance(o), 16700);
+  assert.equal(d.bills.length, 0);
+  assert.equal(
+    bill(d, o.id, [1, 0, 0], {
+      method: "Efectivo",
+      received: 6000,
+      change: 800,
+    }).number,
+    1,
+  );
+  assert.equal(balance(o), 11500);
+});
 
 test("las seis opciones obligatorias figuran en cada menú", () => {
   const d = seed();

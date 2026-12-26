@@ -39,6 +39,7 @@ test("cambiar un precio solo afecta el menú de la sede seleccionada", async ({
 });
 test("filtra pedidos y descarga cuatro reportes", async ({ page }) => {
   await page.goto("/");
+  await button(page, /Pedidos/).click();
   await expect(page.getByRole("article")).toHaveCount(9);
   await button(page, /Pendientes/).click();
   await expect(page.getByRole("article")).toHaveCount(3);
@@ -94,11 +95,18 @@ test("cliente móvil, chef y gerencia comparten el pedido hasta el cobro y la va
   await page.bringToFront();
   await ticket.getByText("Ver pedido").click();
   await button(page, "Facturar o dividir cuenta").click();
-  await page.getByLabel("Casado", { exact: true }).selectOption({ label: "1" });
-  await button(page, /Generar factura/).click();
+  await button(page, "Pasar Casado").click();
+  await button(page, "Continuar al cobro").click();
+  await button(page, "Exacto").click();
+  await button(page, /Cobrar ₡/).click();
+  await button(page, "Confirmar pago").click();
   await ticket.getByText("Ver pedido").click();
   await button(page, "Facturar o dividir cuenta").click();
-  await button(page, /Generar factura/).click();
+  await button(page, "Pasar todo").click();
+  await button(page, "Continuar al cobro").click();
+  await button(page, "Tarjeta").click();
+  await button(page, /Cobrar ₡/).click();
+  await button(page, "Confirmar pago").click();
   await expect(ticket).toHaveCount(0);
   await button(page, "Facturación").click();
   await expect(button(page, /Pedido #1051/)).toHaveCount(2);
