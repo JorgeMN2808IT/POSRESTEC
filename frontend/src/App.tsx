@@ -26,6 +26,9 @@ import { seed, users } from "./fixtures";
 import { Brand, Context, Dialog, useSession } from "./shared";
 import { Orders, Billing, Floor } from "./Orders";
 import "./styles.css";
+import "./mobile.css";
+import { Kitchen, MyOrders } from "./Kitchen";
+import { Purchase, Restaurants } from "./Purchase";
 
 const manager = {
   Pedidos: ClipboardList,
@@ -52,8 +55,14 @@ const views: Record<string, ComponentType> = {
   Pedidos: Orders,
   Facturación: Billing,
   Mesas: Floor,
+  "Mis pedidos": MyOrders,
+  Cocina: Kitchen,
+  Restaurantes: Restaurants,
+  "Nuevo pedido": Purchase,
 };
 function Screen({ page }: { page: string }) {
+  if (page.startsWith("Mesa "))
+    return <Purchase initial={Number(page.slice(5))} />;
   const View = views[page];
   return View ? <View /> : <h1>{page}</h1>;
 }

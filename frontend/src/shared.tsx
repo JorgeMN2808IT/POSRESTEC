@@ -114,7 +114,7 @@ export function Empty({ children }: { children: ReactNode }) {
 export function SearchBox({
   value,
   onChange,
-  placeholder = "Buscar por mesa o pedido",
+  placeholder = "Buscar mesa o pedido",
 }: {
   value: string;
   onChange: (v: string) => void;
