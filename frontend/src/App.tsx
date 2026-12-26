@@ -22,13 +22,17 @@ import {
   Check,
 } from "lucide-react";
 import { active, type Data, type User } from "./model";
-import { seed, users } from "./fixtures";
+import { seed } from "./fixtures";
+import { Profile, Login } from "./Accounts";
+import { Tables, Sites, Employees } from "./Admin";
+import "./forms.css";
 import { Brand, Context, Dialog, useSession } from "./shared";
 import { Orders, Billing, Floor } from "./Orders";
 import "./styles.css";
 import "./mobile.css";
 import { Kitchen, MyOrders } from "./Kitchen";
 import { Purchase, Restaurants } from "./Purchase";
+import { Catalog } from "./Catalog";
 
 const manager = {
   Pedidos: ClipboardList,
@@ -59,8 +63,22 @@ const views: Record<string, ComponentType> = {
   Cocina: Kitchen,
   Restaurantes: Restaurants,
   "Nuevo pedido": Purchase,
+  Perfil: Profile,
+  Empleados: Employees,
+  Platos: Catalog,
+  Menú: () => <Catalog menu />,
 };
 function Screen({ page }: { page: string }) {
+  const { user, site } = useSession();
+  if (user.role === "Administración") {
+    if (page === "Restaurantes") return <Sites />;
+    if (page === "Mesas") return <Tables />;
+  }
+  if (
+    (user.role === "Chef" || user.role === "Gerencia") &&
+    (!site || !user.sites.includes(site.id))
+  )
+    return <p>Solicita la asignación a un restaurante en Administración.</p>;
   if (page.startsWith("Mesa "))
     return <Purchase initial={Number(page.slice(5))} />;
   const View = views[page];
@@ -71,14 +89,22 @@ export function App() {
     () => JSON.parse(localStorage.getItem(key) || "null") ?? seed(),
   );
   const [uid, setId] = useState(
-    Number(sessionStorage.getItem("resttec:uid") ?? (mobile ? 0 : 1)),
+    location.hash === "#login"
+      ? 0
+      : Number(
+          sessionStorage.getItem(mobile ? "resttec:client" : "resttec:uid") ??
+            (mobile ? 0 : 1),
+        ),
   );
   const user = data.users.find(
     (u) => u.id === uid && (!mobile || u.role === "Cliente"),
   );
   const [page, setPage] = useState(user ? first(user) : ""),
     [siteId, choose] = useState(user?.sites[0] ?? 1);
-  const site = data.sites.find((s) => s.id === siteId) ?? data.sites[0];
+  const site =
+    data.sites.find((s) => s.id === siteId) ??
+    data.sites.find((s) => user?.sites.includes(s.id)) ??
+    data.sites[0];
   const [now, tick] = useState(Date.now),
     [message, notify] = useState(""),
     [switching, toggle] = useState(false);
@@ -93,11 +119,19 @@ export function App() {
     }
   }, [message]);
   useEffect(() => {
-    localStorage.setItem(key, JSON.stringify(data));
-  }, [data]);
+    if (!localStorage.getItem(key))
+      localStorage.setItem(key, JSON.stringify(data));
+    function refresh(event: StorageEvent) {
+      if (event.key === key && event.newValue)
+        setData(JSON.parse(event.newValue));
+    }
+    window.addEventListener("storage", refresh);
+    return () => window.removeEventListener("storage", refresh);
+  }, []);
   function update(edit: (d: Data) => void) {
     const next = structuredClone(data);
     edit(next);
+    localStorage.setItem(key, JSON.stringify(next));
     setData(next);
   }
   function go(name: string) {
@@ -106,15 +140,18 @@ export function App() {
   }
   function login(u?: User) {
     setId(u?.id ?? 0);
-    sessionStorage.setItem("resttec:uid", String(u?.id ?? 0));
+    sessionStorage.setItem(
+      mobile ? "resttec:client" : "resttec:uid",
+      String(u?.id ?? 0),
+    );
     choose(u?.sites[0] ?? 1);
     go(u ? first(u) : "");
     toggle(false);
   }
   const profiles = (
     <div className="d-grid gap-2">
-      {users
-        .filter((u) => !mobile || u.role === "Cliente")
+      {data.users
+        .filter((u) => u.id <= 6 && (!mobile || u.role === "Cliente"))
         .map((u) => (
           <button key={u.id} className="ghost spread" onClick={() => login(u)}>
             {u.role} · {u.name}
@@ -123,7 +160,19 @@ export function App() {
         ))}
     </div>
   );
-  if (!user) return <main className="panel m-4">{profiles}</main>;
+  if (!user)
+    return (
+      <Login
+        data={data}
+        mobile={mobile}
+        login={login}
+        profiles={profiles}
+        register={(u) => {
+          update((d) => d.users.push(u));
+          login(u);
+        }}
+      />
+    );
   return (
     <Context.Provider
       value={{
