@@ -1,0 +1,5 @@
+*.pdf binary
+*.png binary
+*.jar binary
+frontend/android/gradlew text eol=lf
+frontend/android/gradlew.bat text eol=crlf

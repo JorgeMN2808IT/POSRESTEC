@@ -1,0 +1,76 @@
+{
+  "$schema": "https://design-tokens.org/draft/format/",
+  "meta": {
+    "name": "RestTEC POS — Executive Dark Tokens",
+    "version": "1.0.0",
+    "fontFamily": "DM Sans",
+    "figmaFile": "https://www.figma.com/design/hBGaM1cCkbnCSeGaRH5pNc"
+  },
+  "color": {
+    "bg": {
+      "paper": { "$value": "#0D1015", "$type": "color", "$description": "Canvas principal oscuro" },
+      "sidebar": { "$value": "#11151C", "$type": "color", "$description": "Barra lateral compacta" },
+      "surface": { "$value": "#151921", "$type": "color", "$description": "Tarjetas y paneles primarios" },
+      "raised": { "$value": "#1C222D", "$type": "color", "$description": "Inputs, controles elevados y botones secundarios" },
+      "hover": { "$value": "#242C3A", "$type": "color", "$description": "Estado hover de superficies" }
+    },
+    "border": {
+      "default": { "$value": "#283140", "$type": "color" },
+      "strong": { "$value": "#374357", "$type": "color" }
+    },
+    "text": {
+      "ink": { "$value": "#F2F5F9", "$type": "color", "$description": "Texto principal de alto contraste" },
+      "muted": { "$value": "#93A0B3", "$type": "color", "$description": "Texto secundario y etiquetas" },
+      "subtle": { "$value": "#68758A", "$type": "color", "$description": "Metadatos y encabezados de tabla" }
+    },
+    "accent": {
+      "green": { "$value": "#22C572", "$type": "color", "$description": "Acento esmeralda corporativo" },
+      "green-solid": { "$value": "#1E9E5A", "$type": "color", "$description": "Fondo CTA principal (Cobrar / Facturar)" },
+      "green-hover": { "$value": "#24B467", "$type": "color" },
+      "green-soft": { "$value": "#162F25", "$type": "color", "$description": "Superficie mesa seleccionada y badges Listo" },
+      "amber": { "$value": "#E59A36", "$type": "color", "$description": "Mesas ocupadas y alertas" },
+      "amber-bg": { "$value": "#2A2116", "$type": "color" },
+      "amber-border": { "$value": "#A16D24", "$type": "color" },
+      "amber-pill": { "$value": "#3A2B16", "$type": "color" },
+      "amber-clear": { "$value": "#B85D14", "$type": "color", "$description": "Tecla C y retroceso de caja táctil" },
+      "indigo": { "$value": "#A29BFE", "$type": "color", "$description": "Mesas reservadas" },
+      "indigo-bg": { "$value": "#1E1D30", "$type": "color" },
+      "indigo-border": { "$value": "#6359A8", "$type": "color" },
+      "blue": { "$value": "#60A5FA", "$type": "color", "$description": "Estado En preparación" },
+      "danger": { "$value": "#EF5350", "$type": "color" },
+      "danger-bg": { "$value": "#2D181C", "$type": "color" },
+      "danger-border": { "$value": "#6B2A30", "$type": "color" }
+    }
+  },
+  "radius": {
+    "sm": { "$value": "6px", "$type": "dimension" },
+    "md": { "$value": "10px", "$type": "dimension" },
+    "lg": { "$value": "12px", "$type": "dimension" },
+    "xl": { "$value": "16px", "$type": "dimension" },
+    "pill": { "$value": "999px", "$type": "dimension" }
+  },
+  "spacing": {
+    "xs": { "$value": "6px", "$type": "dimension" },
+    "sm": { "$value": "10px", "$type": "dimension" },
+    "md": { "$value": "14px", "$type": "dimension" },
+    "lg": { "$value": "20px", "$type": "dimension" },
+    "xl": { "$value": "28px", "$type": "dimension" }
+  },
+  "typography": {
+    "fontFamily": { "$value": "DM Sans", "$type": "fontFamily" },
+    "numeric": { "$value": "tabular-nums", "$type": "string" },
+    "heading": { "fontSize": "24px", "fontWeight": 740, "letterSpacing": "-0.6px" },
+    "sectionTitle": { "fontSize": "19px", "fontWeight": 720, "letterSpacing": "-0.45px" },
+    "body": { "fontSize": "14px", "fontWeight": 500, "lineHeight": 1.45 },
+    "caption": { "fontSize": "12px", "fontWeight": 600 },
+    "micro": { "fontSize": "10.5px", "fontWeight": 720, "textTransform": "uppercase", "letterSpacing": "0.7px" }
+  },
+  "motion": {
+    "easeApple": { "$value": [0.22, 1, 0.36, 1], "$type": "cubicBezier", "$description": "Entrada suave de vistas, modales y botones" },
+    "easeSpring": { "$value": [0.34, 1.56, 0.64, 1], "$type": "cubicBezier", "$description": "Notificaciones y confirmación de pago" },
+    "easeFluid": { "$value": [0.25, 0.1, 0.25, 1], "$type": "cubicBezier", "$description": "Transiciones de color y borde" },
+    "durationFast": { "$value": "150ms", "$type": "duration" },
+    "durationMed": { "$value": "260ms", "$type": "duration" },
+    "durationSlow": { "$value": "380ms", "$type": "duration" }
+  }
+}
