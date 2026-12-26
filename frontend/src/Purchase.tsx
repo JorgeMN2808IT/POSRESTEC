@@ -129,7 +129,13 @@ export function Purchase({ initial = 0 }: { initial?: number }) {
       const order = createOrder(data, site, table, guests, user.id, cart);
       update((d) => d.orders.push(order));
       go(client ? "Mis pedidos" : "Pedidos");
-      notify("Pedido #" + order.id + " confirmado y enviado a cocina");
+      notify(
+        "Pedido #" +
+          order.id +
+          (navigator.onLine
+            ? " confirmado y enviado a cocina"
+            : " guardado en este dispositivo"),
+      );
     } catch (e) {
       review(false);
       seat(0);

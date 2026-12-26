@@ -59,6 +59,7 @@
   padding-bottom: 20px;
 }
 .cart {
+  z-index: 1;
   position: sticky;
   bottom: 18px;
   box-shadow: 0 3px 15px #33200030;
@@ -86,6 +87,7 @@ progress::-webkit-progress-value {
     padding-top: calc(env(safe-area-inset-top) + 12px);
   }
   .client .bottom {
+    z-index: 2;
     display: flex;
     position: fixed;
     inset: auto 0 0;

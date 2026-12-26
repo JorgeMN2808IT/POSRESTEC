@@ -164,7 +164,7 @@ function Detail({ o, close }: { o: Order; close: () => void }) {
   const [invoice, show] = useState(false);
   const chef = data.users.find((u) => u.id === o.chef);
   return invoice ? (
-    <Checkout o={o} close={close} />
+    <Checkout key={o.items.map((i) => i.billed).join()} o={o} close={close} />
   ) : (
     <Dialog title={tableName(o.table) + " · #" + o.id} close={close}>
       <div className="spread mb-3">
@@ -273,17 +273,18 @@ function Checkout({ o, close }: { o: Order; close: () => void }) {
 }
 export function Billing() {
   const { site, data } = useSession();
-  const [selected, set] = useState<Order>(),
+  const [selectedId, set] = useState<number>(),
     [receipt, show] = useState<Invoice>();
   const due = data.orders.filter((o) => o.site === site.id && !paid(o)),
     history = data.bills.filter((b) => b.site === site.id);
+  const selected = due.find((o) => o.id === selectedId);
   return (
     <>
       <Heading title="Facturación" />
       <h2>Por cobrar</h2>
       <div className="tiles my-3">
         {due.map((o) => (
-          <button className="panel spread" key={o.id} onClick={() => set(o)}>
+          <button className="panel spread" key={o.id} onClick={() => set(o.id)}>
             <b>
               {tableName(o.table)} · #{o.id}
             </b>
@@ -308,7 +309,13 @@ export function Billing() {
         </button>
       ))}
       {!history.length && <Empty>Aún no hay facturas.</Empty>}
-      {selected && <Checkout o={selected} close={() => set(undefined)} />}
+      {selected && (
+        <Checkout
+          key={selected.items.map((i) => i.billed).join()}
+          o={selected}
+          close={() => set(undefined)}
+        />
+      )}
       {receipt && (
         <Dialog
           title={"Factura N.º " + pad(receipt.number)}

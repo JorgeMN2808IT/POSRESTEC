@@ -56,6 +56,8 @@ const navigation: Record<string, Record<string, typeof Store>> = {
 const first = (u: User) => Object.keys(navigation[u.role])[0];
 const mobile = Capacitor.isNativePlatform() || location.hash === "#cliente";
 const key = "resttec:v1";
+// Al cambiar entre los accesos web y cliente se vuelve a resolver la sesión local.
+window.addEventListener("hashchange", () => location.reload());
 const views: Record<string, ComponentType> = {
   Pedidos: Orders,
   Facturación: Billing,
@@ -72,6 +74,7 @@ const views: Record<string, ComponentType> = {
 };
 function Screen({ page }: { page: string }) {
   const { user, site } = useSession();
+  if (page === "Nuevo pedido" && !site) return <Restaurants />;
   if (user.role === "Administración") {
     if (page === "Restaurantes") return <Sites />;
     if (page === "Mesas") return <Tables />;
@@ -226,6 +229,16 @@ function Shell({
     month: "long",
   });
   const client = user.role === "Cliente";
+  const [online, setOnline] = useState(navigator.onLine);
+  useEffect(() => {
+    const refresh = () => setOnline(navigator.onLine);
+    window.addEventListener("online", refresh);
+    window.addEventListener("offline", refresh);
+    return () => {
+      window.removeEventListener("online", refresh);
+      window.removeEventListener("offline", refresh);
+    };
+  }, []);
   const sites = data.sites.filter((s) => user.sites.includes(s.id));
   return (
     <div className={client ? "client" : ""}>
@@ -338,7 +351,14 @@ function Shell({
             <ChevronDown size={16} />
           </button>
         </header>
-        <main>{children}</main>
+        <main>
+          {client && !online && (
+            <div className="alert alert-warning" role="status">
+              Sin conexión. Tus pedidos quedan en este dispositivo.
+            </div>
+          )}
+          {children}
+        </main>
         {client && (
           <nav className="bottom">
             {Object.entries(navigation.Cliente).map(([name, Icon]) => (
@@ -357,4 +377,3 @@ function Shell({
     </div>
   );
 }
-
