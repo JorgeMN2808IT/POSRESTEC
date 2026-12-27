@@ -1,0 +1,233 @@
+/* Apple HIG-inspired spring and fluid motion system */
+:root {
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-fluid: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-fast: 150ms;
+  --dur-med: 260ms;
+  --dur-slow: 380ms;
+}
+
+@keyframes apple-screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apple-rail-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes apple-sheet-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes apple-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes apple-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes apple-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes apple-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.45);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 5px rgba(96, 165, 250, 0);
+  }
+}
+
+/* Smooth view entry without shifting full-bleed floor measurements */
+main > *:not(.floor) {
+  animation: apple-screen-in var(--dur-med) var(--ease-apple) both;
+}
+
+.floor .room {
+  animation: apple-screen-in var(--dur-med) var(--ease-apple) both;
+}
+
+.order-side {
+  animation: apple-rail-in 240ms var(--ease-apple) both;
+}
+
+/* Staggered card arrivals */
+.tiles > * {
+  animation: apple-card-in 280ms var(--ease-apple) backwards;
+}
+.tiles > *:nth-child(2) {
+  animation-delay: 20ms;
+}
+.tiles > *:nth-child(3) {
+  animation-delay: 40ms;
+}
+.tiles > *:nth-child(4) {
+  animation-delay: 60ms;
+}
+.tiles > *:nth-child(5) {
+  animation-delay: 80ms;
+}
+.tiles > *:nth-child(6) {
+  animation-delay: 100ms;
+}
+.tiles > *:nth-child(7) {
+  animation-delay: 120ms;
+}
+.tiles > *:nth-child(n + 8) {
+  animation-delay: 140ms;
+}
+
+/* Modal sheets and frosted backdrops */
+dialog[open] {
+  animation: apple-sheet-in 240ms var(--ease-apple) both;
+}
+
+dialog[open]::backdrop {
+  animation: apple-backdrop-in var(--dur-med) var(--ease-fluid) both;
+}
+
+/* Floating glass toast notification */
+.notice {
+  animation: apple-toast-in var(--dur-med) var(--ease-spring) both;
+}
+
+/* Confirmation checkmark pop */
+.payment-check {
+  animation: apple-pop-in 360ms var(--ease-spring) both;
+}
+
+/* Live kitchen preparation and overdue pulses */
+@keyframes pulse-live {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(34, 197, 114, 0.45);
+  }
+  50% {
+    opacity: 0.78;
+    box-shadow: 0 0 0 4px rgba(34, 197, 114, 0);
+  }
+}
+
+@keyframes pulse-overdue {
+  0%,
+  100% {
+    border-color: rgba(239, 83, 80, 0.5);
+  }
+  50% {
+    border-color: rgba(239, 83, 80, 0.92);
+  }
+}
+
+[data-status="En preparación"]:before {
+  animation: pulse-dot 2s var(--ease-fluid) infinite;
+}
+
+.live-dot {
+  animation: pulse-live 1.8s var(--ease-fluid) infinite;
+}
+
+.order-timer[data-timer="overdue"],
+.desk-timer[data-timer="overdue"] {
+  animation: pulse-overdue 1.8s var(--ease-fluid) infinite;
+}
+
+/* Tactile iOS/iPadOS press states */
+button:not(:disabled) {
+  transition:
+    transform var(--dur-fast) var(--ease-apple),
+    background-color var(--dur-fast) var(--ease-fluid),
+    border-color var(--dur-fast) var(--ease-fluid),
+    box-shadow var(--dur-med) var(--ease-apple),
+    color var(--dur-fast) var(--ease-fluid);
+}
+
+.primary:active:not(:disabled),
+.ghost:active:not(:disabled),
+.detail:active:not(:disabled),
+.danger:active:not(:disabled),
+.zones button:active,
+.room-filters button:active,
+.tabs button:active,
+.methods button:active {
+  transform: scale(0.975);
+}
+
+.desk:active {
+  transform: scale(0.96);
+}
+
+.keypad button:active,
+.quick button:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

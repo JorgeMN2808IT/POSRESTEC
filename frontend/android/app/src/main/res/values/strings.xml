@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RestTEC</string>
+    <string name="title_activity_main">RestTEC</string>
+    <string name="package_name">cr.ac.tec.resttec</string>
+    <string name="custom_url_scheme">cr.ac.tec.resttec</string>
+</resources>
