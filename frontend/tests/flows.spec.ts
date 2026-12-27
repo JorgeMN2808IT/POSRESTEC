@@ -1,6 +1,12 @@
 import { test, expect, type Page } from "@playwright/test";
 const button = (p: Page, name: string | RegExp) =>
   p.getByRole("button", { name, exact: typeof name === "string" });
+async function enterManager(page: Page) {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Iniciar sesión" })).toBeVisible();
+  await page.getByText("Perfiles de prueba").click();
+  await button(page, /Gerencia · Sofía/).click();
+}
 test("el cliente puede confirmar la compra sin red tras abrir la aplicación", async ({
   page,
   context,
@@ -23,7 +29,7 @@ test("el cliente puede confirmar la compra sin red tras abrir la aplicación", a
 test("cambiar un precio solo afecta el menú de la sede seleccionada", async ({
   page,
 }) => {
-  await page.goto("/");
+  await enterManager(page);
   await button(page, "Menú").click();
   const card = page.getByRole("article").filter({ hasText: "Casado" });
   await expect(card.getByText("Quitar")).toHaveCount(0);
@@ -38,7 +44,7 @@ test("cambiar un precio solo afecta el menú de la sede seleccionada", async ({
   await expect(card).toContainText(/5\s?300/);
 });
 test("filtra pedidos y descarga cuatro reportes", async ({ page }) => {
-  await page.goto("/");
+  await enterManager(page);
   await button(page, /Pedidos/).click();
   await expect(page.getByRole("article")).toHaveCount(9);
   await button(page, /Pendientes/).click();
@@ -76,7 +82,8 @@ test("cliente móvil, chef y gerencia comparten el pedido hasta el cobro y la va
   );
   await page.bringToFront();
   await page.goto("/");
-  await button(page, "Cambiar perfil").click();
+  await expect(page.getByRole("heading", { name: "Iniciar sesión" })).toBeVisible();
+  await page.getByText("Perfiles de prueba").click();
   await button(page, /Chef · Diego/).click();
   const ticket = page.getByRole("article").filter({ hasText: "#1051" });
   await ticket.getByText("Tomar pedido").click();

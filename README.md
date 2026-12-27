@@ -18,15 +18,15 @@ Abre la dirección que imprime Vite. Estos enlaces usan su puerto habitual.
 
 | Acceso | Qué permite hacer |
 | --- | --- |
-| [Plano de demostración](http://localhost:5173/) | Abre **Gerencia → Mesas** en la primera visita. Usa **Cambiar perfil** para recorrer las demás vistas. |
-| [Inicio de sesión](http://localhost:5173/#login) | Acceso por correo y contraseña, registro de cliente y perfiles de prueba. |
+| [Inicio de sesión](http://localhost:5173/) | Abre directamente la pantalla de inicio de sesión (correo y contraseña, registro de cliente y perfiles de prueba). |
+| [Acceso directo al login](http://localhost:5173/#login) | Mismo acceso de inicio de sesión. |
 | [Cliente móvil](http://localhost:5173/#cliente) | Solo muestra el acceso de clientes. Funciona en otra pestaña del mismo navegador para simular el teléfono. |
 
 Las cuentas de prueba usan la contraseña `RestTEC1`. Los correos son `admin@resttec.test`, `gerencia@resttec.test`, `chef@resttec.test`, `pablo@resttec.test`, `cliente@resttec.test` y `natalia@resttec.test`. Usa únicamente datos ficticios. La demostración permite cambiar de identidad y guarda el estado en el navegador. Para una sesión limpia, abre una ventana privada nueva.
 
 ## Probar el punto de venta
 
-En una sesión nueva, selecciona la **mesa 04** de La Casona. En escritorio y tableta horizontal verás la comanda junto al plano. En pantallas de hasta 850 px toca la mesa para abrir la comanda.
+En una sesión nueva, inicia sesión como **Gerencia · Sofía**, abre **Mesas** y selecciona la **mesa 04** de La Casona. En escritorio y tableta horizontal verás la comanda junto al plano. En pantallas de hasta 850 px toca la mesa para abrir la comanda.
 
 1. Pulsa **Dividir → Pasar todo** y devuelve un casado a la izquierda. Cada pulsación mueve una unidad.
 2. Pulsa **Continuar al cobro**. De los ₡16 700 originales, esta factura incluye ₡11 500. Ingresa 15000 en efectivo y verifica que el cambio sea ₡3 500.
