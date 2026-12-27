@@ -2,7 +2,7 @@
 
 **RestTEC · CE3101 · Sprint 1**
 
-Interfaz de punto de venta y cliente Android con React, TypeScript, Bootstrap, HTML5 y CSS3. El proyecto usa datos ficticios locales. La API y los motores de datos corresponden a etapas posteriores.
+Interfaz de punto de venta y cliente Android con React, TypeScript, Bootstrap, HTML5 y CSS3.
 
 ## Ejecutar en local
 
