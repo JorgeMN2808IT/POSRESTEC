@@ -1,9 +1,16 @@
 import { test, expect, type Page } from "@playwright/test";
 
+async function enterPos(p: Page) {
+  await p.goto("/");
+  await expect(p.getByRole("heading", { name: "Iniciar sesión" })).toBeVisible();
+  await p.getByText("Perfiles de prueba").click();
+  await button(p, /Gerencia · Sofía/).click();
+  await button(p, "Mesas").click();
+}
 test("una mesa libre conserva la cantidad de comensales al tomar el pedido", async ({
   page: p,
 }) => {
-  await p.goto("/");
+  await enterPos(p);
   await button(p, "Libres").click();
   await button(p, /Mesa 03 · Libre/).click();
   await button(p, "Más personas").click();
@@ -29,7 +36,7 @@ async function capture(p: Page, name: string) {
 test("caja divide por unidad, calcula el cambio y conserva el saldo tras recargar", async ({
   page: p,
 }) => {
-  await p.goto("/");
+  await enterPos(p);
   await expect(button(p, /Mesa 04 · Ocupada/)).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -65,7 +72,7 @@ test("plano táctil permite reservar y cobrar en una pantalla estrecha", async (
   page: p,
 }) => {
   await p.setViewportSize({ width: 1024, height: 768 });
-  await p.goto("/");
+  await enterPos(p);
   await capture(p, "tablet");
   await expect(button(p, "Cobrar")).toBeInViewport({ ratio: 1 });
   await button(p, "Terraza").click();

@@ -106,7 +106,7 @@ export function App() {
       ? 0
       : Number(
           sessionStorage.getItem(mobile ? "resttec:client" : "resttec:uid") ??
-            (mobile ? 0 : 1),
+            0,
         ),
   );
   const user = data.users.find(
