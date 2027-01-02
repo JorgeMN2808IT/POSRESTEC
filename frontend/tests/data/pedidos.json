@@ -1,0 +1,271 @@
+[
+  {
+    "id": 1,
+    "clienteId": 1,
+    "restauranteId": 1,
+    "mesaId": 2,
+    "comensales": 3,
+    "fechaHora": "2026-12-30T12:00:00-06:00",
+    "estado": "entregado",
+    "chefId": 2,
+    "total": 11200,
+    "platos": [
+      {
+        "detalleId": 1,
+        "platoId": 4,
+        "nombre": "Casado",
+        "cantidad": 2,
+        "precio": 3800,
+        "tiempoEstimadoMin": 20,
+        "horaEstimadaFin": "2026-12-30T12:20:00-06:00",
+        "porcentajeRestante": 0,
+        "completado": true
+      },
+      {
+        "detalleId": 2,
+        "platoId": 1,
+        "nombre": "Arroz con Pollo",
+        "cantidad": 1,
+        "precio": 3600,
+        "tiempoEstimadoMin": 25,
+        "horaEstimadaFin": "2026-12-30T12:25:00-06:00",
+        "porcentajeRestante": 0,
+        "completado": true
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "clienteId": 2,
+    "restauranteId": 1,
+    "mesaId": 1,
+    "comensales": 2,
+    "fechaHora": "2026-12-30T19:00:00-06:00",
+    "estado": "entregado",
+    "chefId": 2,
+    "total": 5600,
+    "platos": [
+      {
+        "detalleId": 3,
+        "platoId": 3,
+        "nombre": "Gallo pinto",
+        "cantidad": 2,
+        "precio": 2800,
+        "tiempoEstimadoMin": 15,
+        "horaEstimadaFin": "2026-12-30T19:15:00-06:00",
+        "porcentajeRestante": 0,
+        "completado": true
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "clienteId": 3,
+    "restauranteId": 2,
+    "mesaId": 5,
+    "comensales": 4,
+    "fechaHora": "2026-12-31T12:15:00-06:00",
+    "estado": "entregado",
+    "chefId": 5,
+    "total": 12400,
+    "platos": [
+      {
+        "detalleId": 4,
+        "platoId": 5,
+        "nombre": "Olla de carne",
+        "cantidad": 2,
+        "precio": 4400,
+        "tiempoEstimadoMin": 35,
+        "horaEstimadaFin": "2026-12-31T12:50:00-06:00",
+        "porcentajeRestante": 0,
+        "completado": true
+      },
+      {
+        "detalleId": 5,
+        "platoId": 10,
+        "nombre": "Cerveza nacional",
+        "cantidad": 2,
+        "precio": 1800,
+        "tiempoEstimadoMin": 2,
+        "horaEstimadaFin": "2026-12-31T12:17:00-06:00",
+        "porcentajeRestante": 0,
+        "completado": true
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "clienteId": 4,
+    "restauranteId": 2,
+    "mesaId": 4,
+    "comensales": 2,
+    "fechaHora": "2026-12-31T18:30:00-06:00",
+    "estado": "entregado",
+    "chefId": 5,
+    "total": 4900,
+    "platos": [
+      {
+        "detalleId": 6,
+        "platoId": 6,
+        "nombre": "Sopa de Mondongo",
+        "cantidad": 1,
+        "precio": 3700,
+        "tiempoEstimadoMin": 35,
+        "horaEstimadaFin": "2026-12-31T19:05:00-06:00",
+        "porcentajeRestante": 0,
+        "completado": true
+      },
+      {
+        "detalleId": 7,
+        "platoId": 12,
+        "nombre": "Pan casero",
+        "cantidad": 1,
+        "precio": 1200,
+        "tiempoEstimadoMin": 8,
+        "horaEstimadaFin": "2026-12-31T18:38:00-06:00",
+        "porcentajeRestante": 0,
+        "completado": true
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "clienteId": 5,
+    "restauranteId": 1,
+    "mesaId": 3,
+    "comensales": 5,
+    "fechaHora": "2027-01-01T11:00:00-06:00",
+    "estado": "entregado",
+    "chefId": 2,
+    "total": 14400,
+    "platos": [
+      {
+        "detalleId": 8,
+        "platoId": 1,
+        "nombre": "Arroz con Pollo",
+        "cantidad": 3,
+        "precio": 3600,
+        "tiempoEstimadoMin": 25,
+        "horaEstimadaFin": "2027-01-01T11:25:00-06:00",
+        "porcentajeRestante": 0,
+        "completado": true
+      },
+      {
+        "detalleId": 9,
+        "platoId": 8,
+        "nombre": "Tres leches",
+        "cantidad": 2,
+        "precio": 1800,
+        "tiempoEstimadoMin": 5,
+        "horaEstimadaFin": "2027-01-01T11:05:00-06:00",
+        "porcentajeRestante": 0,
+        "completado": true
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "clienteId": 6,
+    "restauranteId": 1,
+    "mesaId": 2,
+    "comensales": 4,
+    "fechaHora": "2027-01-01T12:20:00-06:00",
+    "estado": "listo",
+    "chefId": 2,
+    "total": 8200,
+    "platos": [
+      {
+        "detalleId": 10,
+        "platoId": 7,
+        "nombre": "Ensalada César",
+        "cantidad": 2,
+        "precio": 3200,
+        "tiempoEstimadoMin": 10,
+        "horaEstimadaFin": "2027-01-01T12:30:00-06:00",
+        "porcentajeRestante": 0,
+        "completado": true
+      },
+      {
+        "detalleId": 11,
+        "platoId": 9,
+        "nombre": "Café chorreado",
+        "cantidad": 2,
+        "precio": 900,
+        "tiempoEstimadoMin": 5,
+        "horaEstimadaFin": "2027-01-01T12:25:00-06:00",
+        "porcentajeRestante": 0,
+        "completado": true
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "clienteId": 7,
+    "restauranteId": 2,
+    "mesaId": 5,
+    "comensales": 3,
+    "fechaHora": "2027-01-01T12:45:00-06:00",
+    "estado": "en_preparacion",
+    "chefId": 5,
+    "total": 12800,
+    "platos": [
+      {
+        "detalleId": 12,
+        "platoId": 4,
+        "nombre": "Casado",
+        "cantidad": 1,
+        "precio": 4000,
+        "tiempoEstimadoMin": 20,
+        "horaEstimadaFin": "2027-01-01T13:05:00-06:00",
+        "porcentajeRestante": 25,
+        "completado": false
+      },
+      {
+        "detalleId": 13,
+        "platoId": 5,
+        "nombre": "Olla de carne",
+        "cantidad": 2,
+        "precio": 4400,
+        "tiempoEstimadoMin": 35,
+        "horaEstimadaFin": "2027-01-01T13:20:00-06:00",
+        "porcentajeRestante": 57,
+        "completado": false
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "clienteId": 8,
+    "restauranteId": 1,
+    "mesaId": 1,
+    "comensales": 2,
+    "fechaHora": "2027-01-01T12:55:00-06:00",
+    "estado": "pendiente",
+    "chefId": null,
+    "total": 5000,
+    "platos": [
+      {
+        "detalleId": 14,
+        "platoId": 2,
+        "nombre": "Sopa de albóndigas",
+        "cantidad": 1,
+        "precio": 3000,
+        "tiempoEstimadoMin": 30,
+        "horaEstimadaFin": "2027-01-01T13:25:00-06:00",
+        "porcentajeRestante": 83,
+        "completado": false
+      },
+      {
+        "detalleId": 15,
+        "platoId": 11,
+        "nombre": "Patacones",
+        "cantidad": 1,
+        "precio": 2000,
+        "tiempoEstimadoMin": 12,
+        "horaEstimadaFin": "2027-01-01T13:07:00-06:00",
+        "porcentajeRestante": 58,
+        "completado": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "nombre": "desayunos"
+  },
+  {
+    "id": 2,
+    "nombre": "almuerzos"
+  },
+  {
+    "id": 3,
+    "nombre": "cenas"
+  },
+  {
+    "id": 4,
+    "nombre": "ensaladas"
+  },
+  {
+    "id": 5,
+    "nombre": "postres"
+  },
+  {
+    "id": 6,
+    "nombre": "café"
+  },
+  {
+    "id": 7,
+    "nombre": "cerveza"
+  },
+  {
+    "id": 8,
+    "nombre": "vino"
+  },
+  {
+    "id": 9,
+    "nombre": "licor"
+  },
+  {
+    "id": 10,
+    "nombre": "panadería"
+  },
+  {
+    "id": 11,
+    "nombre": "aperitivos"
+  }
+]

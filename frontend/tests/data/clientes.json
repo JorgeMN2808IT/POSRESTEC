@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "cedula": "2-1001-2001",
+    "nombre": "María",
+    "apellidos": "Solís Mora",
+    "provincia": "San José",
+    "canton": "Montes de Oca",
+    "distrito": "San Pedro",
+    "fechaNacimiento": "1991-02-15",
+    "telefonos": [
+      "8700-0001"
+    ],
+    "correo": "cliente1@correo.com"
+  },
+  {
+    "id": 2,
+    "cedula": "3-1002-2002",
+    "nombre": "José",
+    "apellidos": "Araya Brenes",
+    "provincia": "Alajuela",
+    "canton": "Alajuela",
+    "distrito": "Alajuela",
+    "fechaNacimiento": "1992-03-15",
+    "telefonos": [
+      "8700-0002"
+    ],
+    "correo": "cliente2@correo.com"
+  },
+  {
+    "id": 3,
+    "cedula": "4-1003-2003",
+    "nombre": "Valeria",
+    "apellidos": "Quesada Rojas",
+    "provincia": "Cartago",
+    "canton": "Cartago",
+    "distrito": "Oriental",
+    "fechaNacimiento": "1993-04-15",
+    "telefonos": [
+      "8700-0003"
+    ],
+    "correo": "cliente3@correo.com"
+  },
+  {
+    "id": 4,
+    "cedula": "5-1004-2004",
+    "nombre": "Andrés",
+    "apellidos": "Salas Vindas",
+    "provincia": "San José",
+    "canton": "Montes de Oca",
+    "distrito": "San Pedro",
+    "fechaNacimiento": "1994-05-15",
+    "telefonos": [
+      "8700-0004"
+    ],
+    "correo": "cliente4@correo.com"
+  },
+  {
+    "id": 5,
+    "cedula": "6-1005-2005",
+    "nombre": "Camila",
+    "apellidos": "Herrera Soto",
+    "provincia": "Alajuela",
+    "canton": "Alajuela",
+    "distrito": "Alajuela",
+    "fechaNacimiento": "1995-06-15",
+    "telefonos": [
+      "8700-0005"
+    ],
+    "correo": "cliente5@correo.com"
+  },
+  {
+    "id": 6,
+    "cedula": "7-1006-2006",
+    "nombre": "Daniel",
+    "apellidos": "Campos León",
+    "provincia": "Cartago",
+    "canton": "Cartago",
+    "distrito": "Oriental",
+    "fechaNacimiento": "1996-07-15",
+    "telefonos": [
+      "8700-0006"
+    ],
+    "correo": "cliente6@correo.com"
+  },
+  {
+    "id": 7,
+    "cedula": "1-1007-2007",
+    "nombre": "Fernanda",
+    "apellidos": "Arias Ruiz",
+    "provincia": "San José",
+    "canton": "Montes de Oca",
+    "distrito": "San Pedro",
+    "fechaNacimiento": "1997-08-15",
+    "telefonos": [
+      "8700-0007"
+    ],
+    "correo": "cliente7@correo.com"
+  },
+  {
+    "id": 8,
+    "cedula": "2-1008-2008",
+    "nombre": "Esteban",
+    "apellidos": "Mata Cordero",
+    "provincia": "Alajuela",
+    "canton": "Alajuela",
+    "distrito": "Alajuela",
+    "fechaNacimiento": "1998-09-15",
+    "telefonos": [
+      "8700-0008"
+    ],
+    "correo": "cliente8@correo.com"
+  },
+  {
+    "id": 9,
+    "cedula": "3-1009-2009",
+    "nombre": "Paola",
+    "apellidos": "Núñez Vega",
+    "provincia": "Cartago",
+    "canton": "Cartago",
+    "distrito": "Oriental",
+    "fechaNacimiento": "1999-01-15",
+    "telefonos": [
+      "8700-0009"
+    ],
+    "correo": "cliente9@correo.com"
+  },
+  {
+    "id": 10,
+    "cedula": "4-1010-2010",
+    "nombre": "Kevin",
+    "apellidos": "Montero Alfaro",
+    "provincia": "San José",
+    "canton": "Montes de Oca",
+    "distrito": "San Pedro",
+    "fechaNacimiento": "2000-02-15",
+    "telefonos": [
+      "8700-0010"
+    ],
+    "correo": "cliente10@correo.com"
+  }
+]

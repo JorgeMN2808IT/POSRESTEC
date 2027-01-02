@@ -1,0 +1,216 @@
+[
+  {
+    "id": 1,
+    "nombre": "Arroz con Pollo",
+    "descripcion": "Arroz con Pollo: arroz, pollo, ensalada rusa, papas tostadas, frijoles molidos, té frío",
+    "calorias": 780,
+    "tiempoPreparacionMin": 25,
+    "categorias": [
+      "almuerzos"
+    ],
+    "ingredientes": [
+      "arroz",
+      "pollo",
+      "ensalada rusa",
+      "papas tostadas",
+      "frijoles molidos",
+      "té frío"
+    ],
+    "esPredeterminado": true
+  },
+  {
+    "id": 2,
+    "nombre": "Sopa de albóndigas",
+    "descripcion": "Sopa de albóndigas: carne molida, fideos, caldo, té frío",
+    "calorias": 520,
+    "tiempoPreparacionMin": 30,
+    "categorias": [
+      "almuerzos"
+    ],
+    "ingredientes": [
+      "carne molida",
+      "fideos",
+      "caldo",
+      "té frío"
+    ],
+    "esPredeterminado": true
+  },
+  {
+    "id": 3,
+    "nombre": "Gallo pinto",
+    "descripcion": "Gallo pinto: arroz, frijoles, cebolla, chile dulce, cilantro, salsa Lizano, huevo, natilla, queso fresco, plátano maduro, café",
+    "calorias": 690,
+    "tiempoPreparacionMin": 15,
+    "categorias": [
+      "desayunos"
+    ],
+    "ingredientes": [
+      "arroz",
+      "frijoles",
+      "cebolla",
+      "chile dulce",
+      "cilantro",
+      "salsa Lizano",
+      "huevo",
+      "natilla",
+      "queso fresco",
+      "plátano maduro",
+      "café"
+    ],
+    "esPredeterminado": true
+  },
+  {
+    "id": 4,
+    "nombre": "Casado",
+    "descripcion": "Casado: arroz, frijoles, ensalada, plátano maduro, picadillo, proteína a elegir, té frío",
+    "calorias": 850,
+    "tiempoPreparacionMin": 20,
+    "categorias": [
+      "almuerzos"
+    ],
+    "ingredientes": [
+      "arroz",
+      "frijoles",
+      "ensalada",
+      "plátano maduro",
+      "picadillo",
+      "proteína a elegir",
+      "té frío"
+    ],
+    "esPredeterminado": true
+  },
+  {
+    "id": 5,
+    "nombre": "Olla de carne",
+    "descripcion": "Olla de carne: res, yuca, chayote, elote, zanahoria, papa, plátano verde, té frío",
+    "calorias": 640,
+    "tiempoPreparacionMin": 35,
+    "categorias": [
+      "almuerzos"
+    ],
+    "ingredientes": [
+      "res",
+      "yuca",
+      "chayote",
+      "elote",
+      "zanahoria",
+      "papa",
+      "plátano verde",
+      "té frío"
+    ],
+    "esPredeterminado": true
+  },
+  {
+    "id": 6,
+    "nombre": "Sopa de Mondongo",
+    "descripcion": "Sopa de Mondongo: mondongo, verduras, tubérculos, té frío",
+    "calorias": 560,
+    "tiempoPreparacionMin": 35,
+    "categorias": [
+      "almuerzos"
+    ],
+    "ingredientes": [
+      "mondongo",
+      "verduras",
+      "tubérculos",
+      "té frío"
+    ],
+    "esPredeterminado": true
+  },
+  {
+    "id": 7,
+    "nombre": "Ensalada César",
+    "descripcion": "Ensalada César: lechuga, pollo, queso, crutones, aderezo",
+    "calorias": 320,
+    "tiempoPreparacionMin": 10,
+    "categorias": [
+      "ensaladas"
+    ],
+    "ingredientes": [
+      "lechuga",
+      "pollo",
+      "queso",
+      "crutones",
+      "aderezo"
+    ],
+    "esPredeterminado": false
+  },
+  {
+    "id": 8,
+    "nombre": "Tres leches",
+    "descripcion": "Tres leches: leche, huevo, harina, azúcar",
+    "calorias": 450,
+    "tiempoPreparacionMin": 5,
+    "categorias": [
+      "postres"
+    ],
+    "ingredientes": [
+      "leche",
+      "huevo",
+      "harina",
+      "azúcar"
+    ],
+    "esPredeterminado": false
+  },
+  {
+    "id": 9,
+    "nombre": "Café chorreado",
+    "descripcion": "Café chorreado: café, agua",
+    "calorias": 10,
+    "tiempoPreparacionMin": 5,
+    "categorias": [
+      "café"
+    ],
+    "ingredientes": [
+      "café",
+      "agua"
+    ],
+    "esPredeterminado": false
+  },
+  {
+    "id": 10,
+    "nombre": "Cerveza nacional",
+    "descripcion": "Cerveza nacional: cerveza",
+    "calorias": 150,
+    "tiempoPreparacionMin": 2,
+    "categorias": [
+      "cerveza"
+    ],
+    "ingredientes": [
+      "cerveza"
+    ],
+    "esPredeterminado": false
+  },
+  {
+    "id": 11,
+    "nombre": "Patacones",
+    "descripcion": "Patacones: plátano verde, frijoles molidos, aceite",
+    "calorias": 380,
+    "tiempoPreparacionMin": 12,
+    "categorias": [
+      "aperitivos"
+    ],
+    "ingredientes": [
+      "plátano verde",
+      "frijoles molidos",
+      "aceite"
+    ],
+    "esPredeterminado": false
+  },
+  {
+    "id": 12,
+    "nombre": "Pan casero",
+    "descripcion": "Pan casero: harina, levadura, mantequilla",
+    "calorias": 260,
+    "tiempoPreparacionMin": 8,
+    "categorias": [
+      "panadería"
+    ],
+    "ingredientes": [
+      "harina",
+      "levadura",
+      "mantequilla"
+    ],
+    "esPredeterminado": false
+  }
+]

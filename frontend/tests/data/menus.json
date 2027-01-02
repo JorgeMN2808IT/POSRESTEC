@@ -1,0 +1,112 @@
+[
+  {
+    "restauranteId": 1,
+    "opciones": [
+      {
+        "platoId": 1,
+        "costo": 1900,
+        "precio": 3600
+      },
+      {
+        "platoId": 2,
+        "costo": 1500,
+        "precio": 3000
+      },
+      {
+        "platoId": 3,
+        "costo": 1200,
+        "precio": 2800
+      },
+      {
+        "platoId": 4,
+        "costo": 2000,
+        "precio": 3800
+      },
+      {
+        "platoId": 5,
+        "costo": 2300,
+        "precio": 4200
+      },
+      {
+        "platoId": 6,
+        "costo": 1800,
+        "precio": 3500
+      },
+      {
+        "platoId": 7,
+        "costo": 1300,
+        "precio": 3200
+      },
+      {
+        "platoId": 8,
+        "costo": 700,
+        "precio": 1800
+      },
+      {
+        "platoId": 9,
+        "costo": 250,
+        "precio": 900
+      },
+      {
+        "platoId": 11,
+        "costo": 600,
+        "precio": 2000
+      }
+    ]
+  },
+  {
+    "restauranteId": 2,
+    "opciones": [
+      {
+        "platoId": 1,
+        "costo": 1900,
+        "precio": 3800
+      },
+      {
+        "platoId": 2,
+        "costo": 1500,
+        "precio": 3200
+      },
+      {
+        "platoId": 3,
+        "costo": 1200,
+        "precio": 3000
+      },
+      {
+        "platoId": 4,
+        "costo": 2000,
+        "precio": 4000
+      },
+      {
+        "platoId": 5,
+        "costo": 2300,
+        "precio": 4400
+      },
+      {
+        "platoId": 6,
+        "costo": 1800,
+        "precio": 3700
+      },
+      {
+        "platoId": 7,
+        "costo": 1300,
+        "precio": 3400
+      },
+      {
+        "platoId": 9,
+        "costo": 250,
+        "precio": 1100
+      },
+      {
+        "platoId": 10,
+        "costo": 800,
+        "precio": 1800
+      },
+      {
+        "platoId": 12,
+        "costo": 300,
+        "precio": 1200
+      }
+    ]
+  }
+]

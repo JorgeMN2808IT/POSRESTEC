@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "nombreCompleto": "Ana Mora Solís",
+    "fechaNacimiento": "1991-01-11",
+    "provincia": "Cartago",
+    "canton": "Cartago",
+    "distrito": "Oriental",
+    "salario": 700000,
+    "correo": "admin@resttec.com",
+    "telefonos": [
+      "8888-0001"
+    ],
+    "rol": "administrador",
+    "restauranteId": null
+  },
+  {
+    "id": 2,
+    "nombreCompleto": "Carlos Rojas Vega",
+    "fechaNacimiento": "1992-02-12",
+    "provincia": "Cartago",
+    "canton": "Cartago",
+    "distrito": "Oriental",
+    "salario": 450000,
+    "correo": "carlos@resttec.com",
+    "telefonos": [
+      "8888-0002"
+    ],
+    "rol": "chef",
+    "restauranteId": 1
+  },
+  {
+    "id": 3,
+    "nombreCompleto": "Laura Jiménez Castro",
+    "fechaNacimiento": "1993-03-13",
+    "provincia": "Cartago",
+    "canton": "Cartago",
+    "distrito": "Oriental",
+    "salario": 600000,
+    "correo": "laura@resttec.com",
+    "telefonos": [
+      "8888-0003"
+    ],
+    "rol": "gerente",
+    "restauranteId": 1
+  },
+  {
+    "id": 4,
+    "nombreCompleto": "Diego Vargas Ureña",
+    "fechaNacimiento": "1994-04-14",
+    "provincia": "San José",
+    "canton": "Montes de Oca",
+    "distrito": "San Pedro",
+    "salario": 600000,
+    "correo": "diego@resttec.com",
+    "telefonos": [
+      "8888-0004"
+    ],
+    "rol": "gerente",
+    "restauranteId": 2
+  },
+  {
+    "id": 5,
+    "nombreCompleto": "Sofía Chaves Mena",
+    "fechaNacimiento": "1995-05-15",
+    "provincia": "San José",
+    "canton": "Montes de Oca",
+    "distrito": "San Pedro",
+    "salario": 460000,
+    "correo": "sofia@resttec.com",
+    "telefonos": [
+      "8888-0005"
+    ],
+    "rol": "chef",
+    "restauranteId": 2
+  }
+]

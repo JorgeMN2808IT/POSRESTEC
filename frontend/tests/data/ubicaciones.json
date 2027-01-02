@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "nombre": "Cartago",
+    "cantones": [
+      {
+        "id": 11,
+        "nombre": "Cartago",
+        "distritos": [
+          {
+            "id": 101,
+            "nombre": "Oriental"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "San José",
+    "cantones": [
+      {
+        "id": 21,
+        "nombre": "Montes de Oca",
+        "distritos": [
+          {
+            "id": 201,
+            "nombre": "San Pedro"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "nombre": "Alajuela",
+    "cantones": [
+      {
+        "id": 31,
+        "nombre": "Alajuela",
+        "distritos": [
+          {
+            "id": 301,
+            "nombre": "Alajuela"
+          }
+        ]
+      }
+    ]
+  }
+]

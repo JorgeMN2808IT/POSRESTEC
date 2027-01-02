@@ -1,0 +1,210 @@
+{
+  "platosMasVendidos": [
+    {
+      "posicion": 1,
+      "nombre": "Casado",
+      "valor": 210
+    },
+    {
+      "posicion": 2,
+      "nombre": "Café chorreado",
+      "valor": 190
+    },
+    {
+      "posicion": 3,
+      "nombre": "Gallo pinto",
+      "valor": 175
+    },
+    {
+      "posicion": 4,
+      "nombre": "Arroz con Pollo",
+      "valor": 140
+    },
+    {
+      "posicion": 5,
+      "nombre": "Cerveza nacional",
+      "valor": 120
+    },
+    {
+      "posicion": 6,
+      "nombre": "Tres leches",
+      "valor": 90
+    },
+    {
+      "posicion": 7,
+      "nombre": "Patacones",
+      "valor": 80
+    },
+    {
+      "posicion": 8,
+      "nombre": "Olla de carne",
+      "valor": 75
+    },
+    {
+      "posicion": 9,
+      "nombre": "Ensalada César",
+      "valor": 66
+    },
+    {
+      "posicion": 10,
+      "nombre": "Sopa de albóndigas",
+      "valor": 60
+    }
+  ],
+  "platosMasGanancias": [
+    {
+      "posicion": 1,
+      "nombre": "Casado",
+      "valor": 378000
+    },
+    {
+      "posicion": 2,
+      "nombre": "Gallo pinto",
+      "valor": 280000
+    },
+    {
+      "posicion": 3,
+      "nombre": "Arroz con Pollo",
+      "valor": 238000
+    },
+    {
+      "posicion": 4,
+      "nombre": "Olla de carne",
+      "valor": 142500
+    },
+    {
+      "posicion": 5,
+      "nombre": "Ensalada César",
+      "valor": 125400
+    },
+    {
+      "posicion": 6,
+      "nombre": "Café chorreado",
+      "valor": 123500
+    },
+    {
+      "posicion": 7,
+      "nombre": "Patacones",
+      "valor": 112000
+    },
+    {
+      "posicion": 8,
+      "nombre": "Tres leches",
+      "valor": 99000
+    },
+    {
+      "posicion": 9,
+      "nombre": "Cerveza nacional",
+      "valor": 96000
+    },
+    {
+      "posicion": 10,
+      "nombre": "Sopa de albóndigas",
+      "valor": 90000
+    }
+  ],
+  "platosMejorFeedback": [
+    {
+      "posicion": 1,
+      "nombre": "Olla de carne",
+      "valor": 4.9
+    },
+    {
+      "posicion": 2,
+      "nombre": "Gallo pinto",
+      "valor": 4.8
+    },
+    {
+      "posicion": 3,
+      "nombre": "Casado",
+      "valor": 4.7
+    },
+    {
+      "posicion": 4,
+      "nombre": "Arroz con Pollo",
+      "valor": 4.6
+    },
+    {
+      "posicion": 5,
+      "nombre": "Tres leches",
+      "valor": 4.5
+    },
+    {
+      "posicion": 6,
+      "nombre": "Café chorreado",
+      "valor": 4.4
+    },
+    {
+      "posicion": 7,
+      "nombre": "Patacones",
+      "valor": 4.3
+    },
+    {
+      "posicion": 8,
+      "nombre": "Ensalada César",
+      "valor": 4.2
+    },
+    {
+      "posicion": 9,
+      "nombre": "Cerveza nacional",
+      "valor": 4.1
+    },
+    {
+      "posicion": 10,
+      "nombre": "Sopa de albóndigas",
+      "valor": 4.0
+    }
+  ],
+  "clientesMasOrdenes": [
+    {
+      "posicion": 1,
+      "nombre": "María Solís Mora",
+      "valor": 24
+    },
+    {
+      "posicion": 2,
+      "nombre": "José Araya Brenes",
+      "valor": 19
+    },
+    {
+      "posicion": 3,
+      "nombre": "Valeria Quesada Rojas",
+      "valor": 17
+    },
+    {
+      "posicion": 4,
+      "nombre": "Andrés Salas Vindas",
+      "valor": 15
+    },
+    {
+      "posicion": 5,
+      "nombre": "Camila Herrera Soto",
+      "valor": 12
+    },
+    {
+      "posicion": 6,
+      "nombre": "Daniel Campos León",
+      "valor": 11
+    },
+    {
+      "posicion": 7,
+      "nombre": "Fernanda Arias Ruiz",
+      "valor": 9
+    },
+    {
+      "posicion": 8,
+      "nombre": "Esteban Mata Cordero",
+      "valor": 7
+    },
+    {
+      "posicion": 9,
+      "nombre": "Paola Núñez Vega",
+      "valor": 5
+    },
+    {
+      "posicion": 10,
+      "nombre": "Kevin Montero Alfaro",
+      "valor": 3
+    }
+  ]
+}
