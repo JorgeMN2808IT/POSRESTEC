@@ -218,7 +218,8 @@ Errores: 400, 409 si la mesa no está disponible
 
 ### Consultar
 - GET /api/pedidos/mios — cliente. Pedidos propios activos, con el porcentaje restante de cada plato
-- GET /api/pedidos?estado=activo — gerente. Del más antiguo al más reciente
+- GET /api/pedidos?estado=activo — gerente. Pedidos de todo el sistema, del más antiguo al más reciente; cada uno incluye "restauranteId"
+- GET /api/pedidos?estado=activo&restauranteId={id} — gerente. Filtra por restaurante
 - GET /api/restaurantes/{id}/pedidos?estado=activo — chef. Agrupados por chef, incluidos los no asignados
 - GET /api/pedidos/{id} — gerente, chef o el cliente dueño. Otro cliente recibe 404
 
@@ -236,9 +237,9 @@ Errores: 403, 404
 
 ### Marcar como entregado
 PUT /api/pedidos/{id}/entregado
-Quién: gerente (propuesta)
+Quién: gerente, chef (el chef solo en pedidos que tiene asignados)
 Responde 204
-Errores: 404, 409 si faltan platos por completar
+Errores: 403, 404, 409 si faltan platos por completar
 
 ## Facturas
 
@@ -269,7 +270,7 @@ Errores: 400 si las estrellas no están entre 1 y 5, 404, 409 si el pedido no se
 
 ## Reportes
 
-Quién: gerente. Responden 200 con hasta 10 registros. El PDF se genera en la aplicación web.
+Quién: gerente. Sin filtro abarcan todo el sistema; con `?restauranteId={id}` se limitan a un restaurante. Responden 200 con hasta 10 registros. El PDF se genera en la aplicación web.
 
 - GET /api/reportes/platos-mas-vendidos
 - GET /api/reportes/platos-mas-ganancias
@@ -290,7 +291,5 @@ Sin sesión, para las listas desplegables.
 
 ## Pendiente de definir
 
-- Confirmar que el gerente es quien marca un pedido como entregado.
-- Si el gerente ve pedidos y reportes de todo el sistema o solo de su restaurante.
 - Duración de la reserva de una mesa.
 - Cómo se calcula el tiempo estimado (ingredientes y carga del chef), si el chef se asigna después de generar el pedido.

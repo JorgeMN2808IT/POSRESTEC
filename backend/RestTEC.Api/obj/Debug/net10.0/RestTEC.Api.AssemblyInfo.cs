@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RestTEC.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+221b4340c57928ab1687cc35491a99dbfc8b787f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c9831d0273d6a172f9dd94941905de0e2d368f2f")]
 [assembly: System.Reflection.AssemblyProductAttribute("RestTEC.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RestTEC.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
